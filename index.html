@@ -2,7 +2,7 @@
 <html lang="am">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>B13 Bingo — ቢንጎ ተጫወቱ · አሸንፉ | Online Amharic Bingo</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -881,6 +881,139 @@ html:not(.light) .drawer {
 }
 .auth-dl button:active { transform: scale(0.97); }
 
+/* Unified modern Admin + Owner workspace */
+#pg-admin, #pg-owner { width: 100%; margin-inline: auto; }
+#pg-admin .adm-hero, #pg-owner .adm-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+}
+#pg-admin .adm-hero::after, #pg-owner .adm-hero::after {
+  content: ""; position: absolute; width: 180px; height: 180px;
+  right: -70px; top: -90px; border-radius: 50%;
+  background: rgba(255,255,255,.10); pointer-events: none; z-index: -1;
+}
+#pg-admin .adm-card, #pg-owner .adm-card, #pg-owner > .glass {
+  border-radius: 22px; transition: border-color .2s ease, box-shadow .2s ease;
+}
+#pg-admin .adm-card:focus-within, #pg-owner .adm-card:focus-within {
+  border-color: rgba(96,165,250,.45);
+}
+#pg-admin .adm-card h3, #pg-owner .adm-card h3 {
+  letter-spacing: -.01em; line-height: 1.35;
+}
+#admTabs, #pg-owner > .flex:first-child {
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+#admTabs .otab, #pg-owner .otab {
+  white-space: nowrap; min-height: 42px; border-radius: 14px;
+}
+#admTabs .otab.on, #pg-owner .otab.on {
+  box-shadow: 0 7px 18px rgba(37,99,235,.24);
+}
+#pg-admin .inp, #pg-owner .inp {
+  min-height: 48px; border-radius: 15px;
+}
+#pg-admin .btn, #pg-owner .btn { border-radius: 15px; }
+html.light #pg-admin .adm-card, html.light #pg-owner .adm-card {
+  border-color: #e4eaf2; box-shadow: 0 8px 24px rgba(15,23,42,.045);
+}
+html.light #pg-admin .adm-card:focus-within, html.light #pg-owner .adm-card:focus-within {
+  border-color: #93c5fd;
+}
+@media (max-width: 420px) {
+  #pg-admin .adm-hero, #pg-owner .adm-hero { padding: 15px; border-radius: 20px; }
+  #pg-owner .otab { padding: 9px 12px; font-size: 12px; }
+}
+
+
+/* B13 Wallet — modern responsive visual refresh */
+#pg-wallet { padding: 2px 0 22px; gap: 14px !important; }
+#pg-wallet .wallet-hero { position:relative; overflow:hidden; padding:20px 19px 17px; border-radius:24px; color:#fff; background:linear-gradient(128deg,#063b68 0%,#075c91 48%,#087db2 100%); box-shadow:0 13px 30px rgba(3,75,125,.22); isolation:isolate; }
+#pg-wallet .wallet-hero:before { content:""; position:absolute; width:190px;height:190px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-72px;top:-108px;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025);z-index:-1; }
+#pg-wallet .wallet-hero-top { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+#pg-wallet .wallet-hero-icon { width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.18);font-size:25px; }
+#pg-wallet .wallet-secure { font-size:10px;letter-spacing:.11em;font-weight:800;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#d8f3ff; }
+#pg-wallet .wallet-hero-title { margin-top:13px;font-size:23px;font-weight:900;letter-spacing:-.025em; }
+#pg-wallet .wallet-hero p { margin-top:3px;color:rgba(255,255,255,.78);font-size:12px; }
+#pg-wallet .wallet-hero-line { display:flex;gap:7px;margin-top:16px; }
+#pg-wallet .wallet-hero-line span { flex:1;text-align:center;padding:8px 5px;border-radius:11px;background:rgba(255,255,255,.11);font-size:10px;font-weight:750;color:#e8f7ff; }
+#pg-wallet #wDep, #pg-wallet #wWd, #pg-wallet #wTr, #pg-wallet > .card:last-child { border-radius:22px;padding:17px !important;border:1px solid rgba(130,155,185,.19);box-shadow:0 7px 22px rgba(15,35,65,.055); }
+#pg-wallet #wDep > h3, #pg-wallet #wWd > h3, #pg-wallet #wTr > h3 { display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.45;padding-bottom:12px;border-bottom:1px solid rgba(130,155,185,.18); }
+#pg-wallet .dstep { gap:11px;padding:3px 0 8px; }
+#pg-wallet .dn { width:31px;height:31px;border-radius:11px;font-size:13px;box-shadow:0 3px 8px rgba(29,91,220,.10); }
+#pg-wallet .dtx p { font-size:12.5px;line-height:1.75;margin:1px 0 11px; }
+#pg-wallet .dacc { min-height:72px;padding:13px 13px 13px 15px;margin:9px 0;border:1px solid rgba(80,130,205,.12);border-radius:17px;background:linear-gradient(115deg,#edf4ff,#f5f8ff);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+#pg-wallet .dacc:active { transform:scale(.985);box-shadow:0 5px 15px rgba(29,91,220,.13); }
+#pg-wallet .dacc b { font-size:19px;font-weight:850;letter-spacing:.035em;color:#1459bd; }
+#pg-wallet .dacc small { display:block;margin-top:4px;font-size:11px;font-weight:650;color:#647b9b; }
+#pg-wallet .dacc button { min-width:82px;padding:10px 13px;border-radius:12px;background:linear-gradient(135deg,#1267d5,#0752b6);box-shadow:0 5px 12px rgba(18,103,213,.2); }
+#pg-wallet .inp { min-height:49px;border-radius:14px;padding-left:14px;padding-right:14px; }
+#pg-wallet textarea.inp { min-height:104px !important;line-height:1.55; }
+#pg-wallet #btnDeposit, #pg-wallet #btnWithdraw, #pg-wallet #btnTransfer { min-height:49px;border-radius:15px;font-weight:850;letter-spacing:.01em;box-shadow:0 6px 15px rgba(15,80,150,.13); }
+#pg-wallet #wWd, #pg-wallet #wTr { gap:12px !important; }
+#pg-wallet #myTx { min-height:28px; }
+#pg-wallet > .card:last-child h3 { font-size:14px;padding-bottom:10px;border-bottom:1px solid rgba(130,155,185,.18); }
+html:not(.light) #pg-wallet #wDep, html:not(.light) #pg-wallet #wWd, html:not(.light) #pg-wallet #wTr, html:not(.light) #pg-wallet > .card:last-child { border-color:rgba(148,163,184,.13);box-shadow:0 8px 25px rgba(0,0,0,.14); }
+html:not(.light) #pg-wallet .dacc { background:linear-gradient(115deg,rgba(30,64,110,.58),rgba(30,41,75,.72));border-color:rgba(148,163,184,.16); }
+html:not(.light) #pg-wallet .dacc b { color:#a9cbff; }
+html:not(.light) #pg-wallet .dacc small { color:#a9b9d2; }
+/* ===== Accent color (theme) ===== */
+.pf-sec { margin:6px 6px -4px;font-size:12px;font-weight:800;letter-spacing:.04em;opacity:.65; }
+.pf-two { gap:12px; }
+.pf-two .pf-tx { flex:1;min-width:0;display:flex;flex-direction:column;gap:1px; }
+.pf-two .pf-tx b { font-size:14px;font-weight:700; }
+.pf-two .pf-tx small { font-size:11.5px;opacity:.65;font-weight:500; }
+.pf-sel { width:auto !important;min-height:38px !important;padding:6px 10px !important;font-size:13px !important;border-radius:12px !important;font-weight:700; }
+.pf-dot { width:22px;height:22px;border-radius:8px;flex:none;background:linear-gradient(135deg,#1e3a8a,#9d174d);border:2px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.25); }
+.acc-sheet { position:fixed;left:0;right:0;bottom:0;z-index:91;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);background:#fff;color:#0f172a;border-radius:28px 28px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 40px rgba(0,0,0,.35);max-width:520px;margin:0 auto; }
+.acc-sheet.open { transform:none; }
+html:not(.light) .acc-sheet { background:#101615;color:#fff; }
+.acc-grip { width:56px;height:5px;border-radius:9px;background:rgba(120,140,170,.45);margin:4px auto 16px; }
+.acc-title { display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin-bottom:16px; }
+.acc-reset { margin-left:auto;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(120,140,170,.2);color:inherit;border:0; }
+.acc-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:12px; }
+.acc-sw { aspect-ratio:1;border-radius:20px;border:3px solid transparent;display:flex;align-items:center;justify-content:center;transition:transform .15s; }
+.acc-sw:active { transform:scale(.93); }
+.acc-sw.sel { border-color:#fff;box-shadow:0 0 0 2px rgba(120,140,170,.35),0 0 22px var(--c); }
+.acc-sw svg { width:34px;height:34px;opacity:0; }
+.acc-sw.sel svg { opacity:1; }
+html.has-ac header.grad { background:linear-gradient(105deg,var(--ac-d),var(--ac)) !important;box-shadow:0 6px 22px var(--ac-s) !important; }
+html.has-ac header.grad::after { background:linear-gradient(90deg,transparent,var(--ac-l),transparent) !important; }
+html.has-ac .pf-hero { background:linear-gradient(135deg,var(--ac-d),var(--ac)) !important;box-shadow:0 16px 40px var(--ac-s) !important; }
+html.has-ac #pg-wallet .wallet-hero { background:linear-gradient(128deg,var(--ac-d),var(--ac)) !important;box-shadow:0 13px 30px var(--ac-s) !important; }
+html.has-ac #pg-wallet .wallet-hero-line .wtab.on { color:var(--ac-d) !important; }
+html.has-ac .b-p, html.has-ac .pf-go, html.has-ac #pg-wallet .dacc button { background:linear-gradient(135deg,var(--ac),var(--ac-d)) !important;box-shadow:0 8px 20px var(--ac-s) !important; }
+html.has-ac #cards .ph, html.has-ac .ph { background:linear-gradient(90deg,var(--ac-d),var(--ac)) !important; }
+html.has-ac #bnav button.on { color:var(--ac) !important; }
+html.has-ac #bnav button.on::after { background:var(--ac) !important; }
+html.has-ac #bnav .mid i { background:linear-gradient(135deg,var(--ac),var(--ac-d)) !important; }
+html.has-ac .pf-dot { background:var(--ac) !important; }
+/* wallet hero v2: big balance + 3 working tabs */
+#pg-wallet .wallet-hero { padding:18px 17px 16px; }
+#pg-wallet .wallet-bal { margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px); }
+#pg-wallet .wallet-bal small { display:block;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78);letter-spacing:.02em; }
+#pg-wallet .wallet-bal-amt { margin-top:2px;font-size:38px;line-height:1.15;font-weight:900;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18); }
+#pg-wallet .wallet-bal-amt em { font-style:normal;font-size:16px;font-weight:800;opacity:.85;margin-left:2px; }
+#pg-wallet .wallet-hero-line { gap:8px;margin-top:14px; }
+#pg-wallet .wallet-hero-line .wtab { flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);color:#e8f7ff;font-weight:800;transition:transform .15s,background .2s,box-shadow .2s; }
+#pg-wallet .wallet-hero-line .wtab i { font-style:normal;font-size:19px;line-height:1; }
+#pg-wallet .wallet-hero-line .wtab span { font-size:12px;padding:0;background:none;flex:none; }
+#pg-wallet .wallet-hero-line .wtab:active { transform:scale(.95); }
+#pg-wallet .wallet-hero-line .wtab.on { background:#fff;color:#0752b6;border-color:#fff;box-shadow:0 8px 20px rgba(0,30,70,.28); }
+.pf-bal { cursor:pointer; }
+.pf-bal:active { transform:scale(.985); }
+.pf-bal-row { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.pf-go { flex:none;display:inline-flex;align-items:center;gap:4px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#1267d5,#0752b6);color:#fff;font-weight:800;font-size:13px;box-shadow:0 6px 14px rgba(18,103,213,.28); }
+.pf-go i { font-style:normal;font-size:18px;line-height:1; }
+@media(max-width:390px) { #pg-wallet .wallet-hero { padding:17px 15px 15px;border-radius:20px; } #pg-wallet .dacc { padding:11px; } #pg-wallet .dacc b { font-size:17px; } #pg-wallet .dacc button { min-width:72px;padding:9px 10px; } }
+
+/* Modern Owner payment-account editor */
+#ot-payments .adm-card { border-radius: 22px; padding: 18px; }
+#ot-payments .inp { min-height: 54px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+#ot-payments .btn:disabled { opacity: .65; cursor: wait; }
+#pg-owner > .flex:first-child { scrollbar-width: thin; padding: 3px 1px 9px; }
+#pg-owner .otab { white-space: nowrap; min-height: 42px; }
+#pg-owner .otab.on { transform: translateY(-1px); }
+
 /* Game admin modern panel */
 .adm-hero {
   border-radius: 24px;
@@ -1331,6 +1464,16 @@ header.grad{flex:none;position:relative;z-index:40}
 main{padding:6px 4px 8px}
 #cards{padding:0 0 120px;gap:8px!important;align-content:start;grid-auto-rows:max-content}
 #cards>.pc{min-height:max-content}
+/* ===== CARD SPACE LAYOUT (compact, numbers fill the card; colors untouched) ===== */
+#cards{gap:3px!important;padding-bottom:120px;margin-left:-3px;margin-right:-3px}
+#cards>.pc{border-width:1px;border-radius:14px}
+#cards .ph{padding:6px 6px;font-size:13px}
+#cards .ph .chip{padding:1px 7px!important;min-width:22px;text-align:center}
+#cards .pc>.text-center.py-1\.5{padding-top:4px;padding-bottom:3px}
+#cards .pl{padding:2px 2px 0;gap:2px}
+#cards .pl div{padding:2px 0;font-size:11px;border-radius:6px}
+#cards .pg{padding:3px 2px 4px;gap:2px}
+#cards .cell{border-width:1.5px}
 /* ONE scroll area for bingo (and other pages): always works on mobile */
 #bingoScroll{
   flex:1 1 auto;
@@ -1486,6 +1629,43 @@ button.b-bad.loading .b13-spin, .btn.b-bad.loading .b13-spin {
 @keyframes b13spin{to{transform:rotate(360deg)}}
 .b13-spin{display:inline-block;width:1em;height:1em;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:b13spin .7s linear infinite;vertical-align:-.15em;margin-right:.4em}
 .btn.loading,button.loading{opacity:.92!important;pointer-events:none!important;display:inline-flex!important;align-items:center;justify-content:center;gap:.25rem}
+
+/* ===== Compact modern bulk-action bar + FAB ===== */
+#regBar{display:flex;flex-wrap:nowrap!important;gap:6px!important;margin:2px 0 8px!important}
+#regBar.hidden{display:none!important}
+#regBar .btn{flex:1 1 0;min-width:0;width:auto;padding:0 8px!important;height:34px;border-radius:12px!important;
+  font-size:11.5px!important;font-weight:800;letter-spacing:0;line-height:1.1;white-space:nowrap;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:4px;overflow:hidden;text-overflow:ellipsis;
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.3)!important}
+#regBar .btn.b-ok{background:linear-gradient(135deg,#34d399,#059669)!important}
+#regBar .btn.b-gray{background:linear-gradient(135deg,#475569,#1e293b)!important}
+#regBar .btn.b-bad{background:linear-gradient(135deg,#fb7185,#e11d48)!important}
+#selBar .btn.sm{height:30px;padding:0 10px!important;font-size:11px!important;border-radius:10px!important;width:auto}
+#fabWrap{right:14px!important;gap:6px!important}
+#fabWrap>button{width:46px!important;height:46px!important;font-size:26px!important;line-height:1;font-weight:500;
+  display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.55);
+  background:linear-gradient(135deg,#ff6a5c,#e53935)!important;box-shadow:0 6px 16px rgba(229,57,53,.5)!important;transition:transform .2s}
+#fabWrap>button:active{transform:scale(.92) rotate(90deg)}
+#fabHint{font-size:10px!important;padding:2px 8px!important;border-radius:99px!important}
+#fabMenu button{width:38px!important;height:38px!important;font-size:14px!important;background:linear-gradient(135deg,#ff6a5c,#e53935)!important;border:1.5px solid rgba(255,255,255,.5)}
+
+/* ===== Android (incl. Android 14 gesture nav / edge-to-edge) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+body{padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
+#app main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+#fabWrap{bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;right:calc(14px + env(safe-area-inset-right,0px))!important}
+#floatBall{bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+button,.btn,.chp{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px}
+
+/* ===== v3: + only on game page; reliable scrolling ===== */
+#app.hidden,#fabWrap.hidden,#floatBall.hidden{display:none!important}
+#fabWrap:not(.hidden){display:flex!important}
+#app{position:fixed!important;inset:0;height:auto!important;min-height:0!important}
+#bingoScroll{touch-action:auto!important;overflow-anchor:none!important;overscroll-behavior:auto!important;
+  -webkit-overflow-scrolling:touch;overflow-y:scroll!important;position:relative}
+#bingoScroll *{overflow-anchor:none}
+html{overscroll-behavior-y:auto!important}
 </style>
 <meta name="description" content="B13 Bingo — በአማርኛ የሚጫወቱት ቢንጎ። ካርቴላ ይግዙ፣ ይጫወቱ፣ ያሸንፉ። ቴሌብር ዲፖዚት · በስልክዎ ይጫኑ።">
 <meta name="keywords" content="B13 Bingo, ቢንጎ, Amharic Bingo, online bingo, Ethiopia bingo, ካርቴላ">
@@ -1673,11 +1853,14 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
         <span>🕒 <b id="giTime">—</b></span>
         <span>ⓘ <b id="giStatus">—</b></span>
       </div>
-      <div class="flex justify-between text-[12px] pt-1 border-t border-white/10">
+      <div id="giStatRow" class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12px] pt-1 border-t border-white/10">
         <span class="text-emerald-400">$ <span data-i="gi_price">ዋጋ</span> <b id="giPrice">0</b></span>
-        <span class="text-blue-400">🎮 <span data-i="gi_players">የጨዋታ ብዛት</span> <b id="giPlayers">0</b></span>
-        <span class="text-amber-400">🏆 <span data-i="gi_prize">ሽልማት:</span> <b id="giPrize">0</b></span>
+        <span class="text-amber-400 text-right">🏆 <span data-i="gi_prize">ሽልማት:</span> <b id="giPrize">0</b></span>
+        <span class="text-blue-400 font-bold" id="giCdWrap">⏳ <span id="giCd">—</span></span>
+        <span class="text-pink-400 text-right" title="2ኛ (ማበረታቻ) ሽልማት">🎖 <span>2ኛ ሽልማት:</span> <b id="giConsol">0</b></span>
+        <span class="hidden"><b id="giPlayers">0</b></span>
       </div>
+    </div>
     </div>
 
     <div id="boardBox" class="glass p-2.5 mb-2">
@@ -1695,7 +1878,6 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
     <p id="claimMsg" class="hidden text-center text-amber-400 font-bold text-[14px] py-1"></p>
     <p id="nextMsg" class="hidden text-center text-blue-400 font-bold text-[13px] py-1"></p>
     <p id="finMsg" class="hidden text-center text-red-400 font-bold text-[14px] py-1" data-i="fin_msg">በጨዋታ የምላሽ ሰዓት ተጠናቋል!</p>
-  </div>
 
   <main>
     <div id="pg-bingo">
@@ -1755,14 +1937,10 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 
     <div id="pg-profile" class="hidden max-w-lg mx-auto space-y-3">
       <div class="pf-hero"><div class="pf-avw"><div class="pf-av" id="pfAv">👤</div><label class="pf-cam" for="pfFile">📷</label><input id="pfFile" type="file" accept="image/*" class="hidden" onchange="pickAvatar(this)"></div><div class="min-w-0"><div id="pfName" class="pf-name"></div><div class="pf-sub">📞 <span id="pfPhone"></span></div><span id="pfRole" class="pf-role"></span><button id="pfAvDel" class="pf-del hidden" onclick="saveAvatar('')">✕ ፎቶ አጥፋ</button></div></div>
-      <div class="card pf-bal p-4">
-        <div class="text-xs text-slate-400">ጠቅላላ ሒሳብ</div>
-        <div class="pf-amt"><span id="pfBal">0</span> <small>ብር</small></div>
-        <div class="grid grid-cols-3 gap-2 mt-3">
-          <button class="pf-act" onclick="openWallet('dep')"><i>⊕</i>ማስገባት</button>
-          <button class="pf-act" onclick="openWallet('wd')"><i>⊖</i>ማውጣት</button>
-          <button class="pf-act" onclick="openWallet('tr')"><i>⇄</i>ብር ላክ</button>
-        </div>
+      <div class="card pf-bal p-4" role="button" tabindex="0" onclick="openWallet('dep')">
+        <div class="pf-bal-row"><div><div class="text-xs text-slate-400">ጠቅላላ ሒሳብ</div>
+        <div class="pf-amt"><span id="pfBal">0</span> <small>ብር</small></div></div>
+        <span class="pf-go">ዋሌት <i>›</i></span></div>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div class="card pf-stat"><b id="pfCards">0</b><span>የእኔ ካርቴላ</span></div>
@@ -1779,6 +1957,14 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
         <button id="pfAdm" class="prow hidden" onclick="go('admin')"><i>🛡️</i><span>አድሚን ፓነል</span><em>›</em></button>
         <button id="pfOwn" class="prow hidden" onclick="go('owner')"><i>👑</i><span>ኦነር ዳሽቦርድ</span><em>›</em></button>
       </div>
+      <div class="pf-sec">ቅንብሮች</div>
+      <div class="card pf-list">
+        <button class="prow pf-two" onclick="openAccent()"><i>🎨</i><span class="pf-tx"><b>አፕሊኬሽን ከለር (theme)</b><small>Customize app accent color</small></span><span class="pf-dot" id="pfAccDot"></span><em>›</em></button>
+        <div class="prow pf-two"><i>🌙</i><span class="pf-tx"><b>ገጽታ</b><small>Dark / Light</small></span>
+          <select id="pfTheme" class="inp pf-sel" onchange="setPref('theme',this.value)"><option value="dark">ጨለማ</option><option value="light">ብርሃን</option></select></div>
+        <div class="prow pf-two"><i>🌐</i><span class="pf-tx"><b>ቋንቋ</b><small>Language</small></span>
+          <select id="pfLang" class="inp pf-sel" onchange="setPref('lang',this.value)"><option value="am">አማርኛ</option><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="ti">ትግርኛ</option></select></div>
+      </div>
       <div id="pwBox" class="card p-4 space-y-2 hidden">
         <div class="font-bold text-sm">🔑 የይለፍ ቃል ቀይር</div>
         <div class="relative"><input id="pwOld" type="password" class="inp pr-12" placeholder="የአሁኑ የይለፍ ቃል" autocomplete="current-password"><button type="button" onclick="eye('pwOld',this)" class="absolute right-3 top-3 text-lg">👁</button></div>
@@ -1791,11 +1977,22 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
     </div>
 
     <div id="pg-wallet" class="hidden space-y-3 max-w-lg mx-auto">
+      <div class="wallet-hero">
+        <div class="wallet-hero-top"><span class="wallet-hero-icon">◈</span><span class="wallet-secure">🔒 SECURE WALLET</span></div>
+        <div class="wallet-hero-title">የእኔ ዋሌት</div>
+        <p>ገንዘብዎን በቀላሉ ያስተዳድሩ</p>
+        <div class="wallet-bal"><small>ያለዎት ቀሪ ሒሳብ</small><div class="wallet-bal-amt"><span id="walletBal">0</span> <em>ብር</em></div></div>
+        <div class="wallet-hero-line" id="wTabs">
+          <button type="button" class="wtab on" data-w="dep" onclick="wTab('dep')"><i>⊕</i><span>ማስገባት</span></button>
+          <button type="button" class="wtab" data-w="wd" onclick="wTab('wd')"><i>⊖</i><span>ማውጣት</span></button>
+          <button type="button" class="wtab" data-w="tr" onclick="wTab('tr')"><i>⇄</i><span>ብር ላክ</span></button>
+        </div>
+      </div>
       <div id="wDep" class="card p-4 space-y-4">
         <h3 class="font-extrabold" data-i="w_dep">⬇️ ማስገባት (ዲፖዚት)</h3>
         <div class="dstep"><span class="dn">1</span><div class="dtx"><p>ማስገባት የሚፈልጉትን የብር መጠን በትክክል ከታች ካሉት አካውንቶች ወደ አንዱ ይላኩ። <b>የላኪው ስልክ የእርስዎ ስልክ ብቻ መሆን የለበትም</b> — በሌላ ሰው ስልክ መላክ ይቻላል።</p>
-          <div class="dacc" onclick="copy('0987215758')"><div><b>0987215758</b><small>Telebirr</small></div><button type="button" onclick="event.stopPropagation();copy('0987215758')">⧉ ኮፒ</button></div>
-          <div class="dacc" onclick="copy('1000066910133')"><div><b>1000066910133</b><small>ንግድ ባንክ (CBE)</small></div><button type="button" onclick="event.stopPropagation();copy('1000066910133')">⧉ ኮፒ</button></div>
+          <div class="dacc" onclick="copyDepositAccount('telebirr')"><div><b id="walletTelebirr">0987215758</b><small>Telebirr</small></div><button type="button" onclick="event.stopPropagation();copyDepositAccount('telebirr')">⧉ ኮፒ</button></div>
+          <div class="dacc" onclick="copyDepositAccount('cbe')"><div><b id="walletCbe">1000066910133</b><small>ንግድ ባንክ (CBE)</small></div><button type="button" onclick="event.stopPropagation();copyDepositAccount('cbe')">⧉ ኮፒ</button></div>
         </div></div>
         <div class="dstep"><span class="dn">2</span><div class="dtx"><p>ከክፍያ በኋላ የሚመጣውን ሙሉ የኤስኤምኤስ መልእክት ኮፒ አድርገው ከታች ባለው መስክ ይለጥፉ — Transaction ቁጥሩ በራሱ ይወጣል። ቁጥሩን በእጅ ማስገባትም ይችላሉ።</p></div></div>
         <div class="dstep"><span class="dn">3</span><div class="dtx"><p>የወጣው Transaction ቁጥር ከደረሰኝዎ ጋር መመሳሰሉን አረጋግጠው ዲፖዚት ይጫኑ።</p>
@@ -1956,6 +2153,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
         <button class="otab" data-t="avatar" onclick="oTab('avatar')">✈️ Avatar</button>
         <button class="otab" data-t="staff" onclick="oTab('staff')">🛡️ አድሚኖች</button>
         <button class="otab" data-t="users" onclick="oTab('users')">👥 ተጠቃሚዎች</button>
+        <button class="otab" data-t="payments" onclick="oTab('payments')">💳 ክፍያ አካውንቶች</button>
         <button class="otab" data-t="notice" onclick="oTab('notice')">📢 ማስታወቂያ</button>
         <button class="otab" data-t="safe" onclick="oTab('safe')">🔒 ሴፍቲ</button>
       </div>
@@ -2043,6 +2241,29 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
           <div id="oUsers" class="space-y-2 max-h-[60vh] overflow-y-auto text-xs"></div>
         </div>
       </div>
+      <div id="ot-payments" class="hidden space-y-3">
+        <div class="adm-hero">
+          <div class="adm-label">OWNER CONTROL CENTER</div>
+          <div class="adm-type">💳 የክፍያ አካውንቶች</div>
+          <div class="text-xs opacity-85 mt-2">በዚህ ቦታ የሚቀይሯቸው ቁጥሮች በተጠቃሚዎች Deposit ገጽ ላይ ወዲያውኑ ይታያሉ።</div>
+          <span class="adm-stat">🔐 OWNER ONLY</span>
+        </div>
+        <div class="adm-card space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3>📱 Telebirr</h3><span class="q-badge live">ACTIVE</span>
+          </div>
+          <label for="payTelebirr" class="text-xs text-slate-400 font-bold">የTelebirr አካውንት / ስልክ ቁጥር</label>
+          <input id="payTelebirr" class="inp" type="text" inputmode="numeric" maxlength="20" placeholder="የTelebirr ቁጥር">
+          <div class="flex items-center justify-between gap-2">
+            <h3>🏦 CBE</h3><span class="q-badge up">BANK</span>
+          </div>
+          <label for="payCbe" class="text-xs text-slate-400 font-bold">የCBE አካውንት ቁጥር</label>
+          <input id="payCbe" class="inp" type="text" inputmode="numeric" maxlength="24" placeholder="የCBE አካውንት ቁጥር">
+          <p class="text-[11px] text-slate-400">ማስታወሻ፦ ቁጥሮቹን ከቀየሩ በኋላ በሁሉም የተጠቃሚ Deposit ገጾች ላይ ይዘምናሉ።</p>
+          <button type="button" id="btnSavePaymentAccounts" class="btn b-p" onclick="savePaymentAccounts()">✓ የክፍያ ቁጥሮችን አስቀምጥ</button>
+          <div id="paymentSaveStatus" class="text-xs text-center min-h-[18px]" aria-live="polite"></div>
+        </div>
+      </div>
       <div id="ot-notice" class="hidden glass p-4 space-y-3">
         <div><h3 class="font-bold text-sm text-amber-300">📢 ማስታወቂያ (ለሁሉም ተጠቃሚዎች)</h3>
         <p class="text-[11px] text-slate-400">እዚህ የሚጽፉት መልዕክት በሁሉም ተጠቃሚዎች የጨዋታ መረጃ ቦታ ላይ ይታያል። ባዶ ከተዉት ነባሩ መረጃ ይታያል።</p></div>
@@ -2061,7 +2282,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
   </div><!-- /bingoScroll -->
 
   <button id="floatBall" onclick="($('bingoScroll')||$('topWrap')).scrollTo({top:0,behavior:'smooth'})" class="hidden fixed left-3 bottom-5 z-30 px-3 py-2 rounded-2xl bg-black/75 text-white items-center gap-2 shadow-2xl" style="display:flex"></button>
-  <div class="fixed bottom-5 right-4 z-30 flex flex-col items-end gap-2" id="fabWrap">
+  <div class="hidden fixed bottom-5 right-4 z-30 flex flex-col items-end gap-2" id="fabWrap">
     <div id="fabMenu" class="hidden flex-col gap-1.5 items-end max-h-[55vh] overflow-y-auto"></div>
     <p id="fabHint" class="text-[11px] text-emerald-300 font-bold bg-black/70 px-2 py-0.5 rounded-lg"></p>
     <button onclick="toggleFab()" class="w-16 h-16 rounded-full text-white text-4xl shadow-2xl bg-[#f44336]">+</button>
@@ -2071,6 +2292,12 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 
 <!-- DRAWER -->
 <div id="dBg" class="fixed inset-0 z-50 hidden mbg" onclick="closeDrawer()"></div>
+<div id="accBg" class="hidden fixed inset-0 z-[90]" style="background:rgba(0,0,0,.55)" onclick="closeAccent()"></div>
+<div id="accSheet" class="acc-sheet" role="dialog" aria-label="Appearance Color">
+  <div class="acc-grip" onclick="closeAccent()"></div>
+  <div class="acc-title"><span>🎨</span> Appearance Color <button type="button" class="acc-reset" onclick="setPref('accent','')">ወደ መጀመሪያ</button></div>
+  <div id="accGrid" class="acc-grid"></div>
+</div>
 <div id="drawer" class="drawer fixed top-0 right-0 z-[55] h-full w-[88%] max-w-sm bg-[#141414] text-slate-100 overflow-y-auto shadow-2xl">
   <div class="p-4 space-y-3 text-sm">
     <div class="card p-4 flex items-center justify-between"><b class="text-lg" data-i="d_profile">👤 ፕሮፋይል</b><button onclick="closeDrawer()" class="text-2xl text-slate-400">×</button></div>
@@ -2255,7 +2482,7 @@ let lastStripKey = '', lastCardsSig = '', lastBoardKey = '', boardVisible = true
 let autoUI = false, cfgDirty = false, delId = null, autoOK = true, cdTimer = null, tickN = 0, tickBusy = false, syncing = false, syncAgain = false;
 
 // ===================== PREFS / THEME / LANG =====================
-const PREF_DEF = { scrollMode:'all', voice:false, autoMark:false, showInfo:true, sound:true, notify:true, gs:'reg', markAll:true, color:'red', order:'desc', cols:2, theme:'light', lang:'am' };
+const PREF_DEF = { scrollMode:'all', voice:false, autoMark:false, showInfo:true, sound:true, notify:true, gs:'reg', markAll:true, color:'red', order:'desc', cols:2, theme:'light', lang:'am', accent:'' };
 let prefs = { ...PREF_DEF };
 try { prefs = { ...PREF_DEF, ...JSON.parse(localStorage.getItem('b13_prefs') || '{}') }; } catch (e) {}
 const COLORS = {
@@ -2771,6 +2998,31 @@ function setPref(k, v) {
   if (page === 'bingo') renderCards();
   render();
 }
+const ACCENTS = ['#673ab7','#2196f3','#3f51b5','#9c27b0','#e91e63','#f44336','#ff5722','#ff9800','#ffc107','#009688','#4caf50','#607d8b'];
+function _hexMix(hex, to, k) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const m = v => Math.round(v + (to - v) * k);
+  return '#' + [m(r), m(g), m(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function applyAccent() {
+  const h = document.documentElement, a = /^#[0-9a-f]{6}$/i.test(prefs.accent || '') ? prefs.accent : '';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!a) { h.classList.remove('has-ac'); ['--ac','--ac-d','--ac-l','--ac-s'].forEach(k => h.style.removeProperty(k)); if (meta) meta.content = '#1d5bdc'; }
+  else {
+    const n = parseInt(a.slice(1), 16);
+    h.style.setProperty('--ac', a); h.style.setProperty('--ac-d', _hexMix(a, 0, .32)); h.style.setProperty('--ac-l', _hexMix(a, 255, .4));
+    h.style.setProperty('--ac-s', 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',.38)');
+    h.classList.add('has-ac'); if (meta) meta.content = a;
+  }
+  document.querySelectorAll('#accGrid .acc-sw').forEach(b => b.classList.toggle('sel', b.dataset.c === a));
+}
+function buildAccent() {
+  const g = $('accGrid'); if (!g || g.dataset.b) return; g.dataset.b = '1';
+  g.innerHTML = ACCENTS.map(c => `<button type="button" class="acc-sw" data-c="${c}" style="background:${c};--c:${c}" onclick="setPref('accent','${c}')" aria-label="${c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`).join('');
+}
+function openAccent() { buildAccent(); applyAccent(); $('accBg').classList.remove('hidden'); requestAnimationFrame(() => $('accSheet').classList.add('open')); }
+function closeAccent() { $('accSheet').classList.remove('open'); setTimeout(() => $('accBg').classList.add('hidden'), 260); }
+window.openAccent = openAccent; window.closeAccent = closeAccent;
 function applyPrefs() {
   document.documentElement.style.setProperty('--mk', COLORS[prefs.color] || COLORS.red);
   document.documentElement.classList.toggle('light', prefs.theme === 'light');
@@ -2785,6 +3037,8 @@ function applyPrefs() {
   const s = (id, v) => $(id) && ($(id).value = v);
   s('sCols', prefs.cols); s('sOrder', prefs.order); s('sColor', prefs.color);
   s('sGs', prefs.gs); s('sTheme', prefs.theme); s('sLang', prefs.lang);
+  s('pfTheme', prefs.theme); s('pfLang', prefs.lang);
+  try { buildAccent(); applyAccent(); } catch (e) {}
   document.querySelectorAll('.lgsel,.lgsel2').forEach(e => e.value = prefs.lang);
   s('sScroll', prefs.scrollMode);
   if ($('app')) $('app').classList.toggle('bf', page === 'bingo');
@@ -2798,7 +3052,7 @@ function notifyUser(msg) {
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SETUP_SQL = "-- ===== B13 BINGO v8 — Supabase SQL (run once; safe to re-run) =====\n\n-- 1) columns\nalter table settings add column if not exists auto_on boolean default false;\nalter table settings add column if not exists gap_min int default 10;\nalter table settings add column if not exists game_type text default 'line';\nalter table settings add column if not exists game_queue jsonb default '[]'::jsonb;\nalter table settings add column if not exists queue_idx int default 0;\nalter table games add column if not exists start_at timestamptz;\nalter table games add column if not exists paid boolean default false;\nalter table games add column if not exists prize numeric default 0;\nalter table games add column if not exists price numeric;\nalter table games add column if not exists winner_pct int;\nalter table games add column if not exists interval_sec int;\nalter table games add column if not exists free_prize numeric;\nalter table settings add column if not exists free_prize numeric default 0;\nalter table settings add column if not exists notice text default '';\nalter table transactions add column if not exists approved_by bigint references users(id);\nalter table transactions add column if not exists created_at timestamptz default now();\nalter table transactions drop constraint if exists transactions_type_check;\nalter table games drop constraint if exists games_type_check;\nalter table settings drop constraint if exists settings_game_type_check;\nalter table cards alter column game_id drop not null;\nalter table users add column if not exists verified boolean default true;\n\n-- 2) game finish (pays the winner)\ncreate or replace function b13_finish(p_game bigint) returns void\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare g games%rowtype; s settings%rowtype; v_wn int; v_pool numeric; v_prize numeric; v_per numeric; v_price numeric;\nbegin\n  select * into s from settings where id = 1;\n  select * into g from games where id = p_game for update;\n  if not found or g.status = 'finished' then return; end if;\n  select coalesce(sum(coalesce(price, g.price, s.price)), 0) into v_pool from cards where game_id = p_game and registered;\n  -- winners = distinct people with a valid bingo (prize is split equally between them)\n  select count(distinct user_id) into v_wn from cards where game_id = p_game and won;\n  v_price := coalesce(g.price, s.price, 0);\n  if v_price = 0 then v_prize := coalesce(g.free_prize, s.free_prize, 0);  -- free (bonus) game: fixed prize\n  else v_prize := floor(v_pool * coalesce(g.winner_pct, s.winner_pct, 70) / 100); end if;\n  if v_wn > 0 and not coalesce(g.paid, false) then\n    v_per := floor(v_prize / v_wn);\n    update users u set balance = u.balance + v_per where u.id in (select distinct user_id from cards where game_id = p_game and won);\n    insert into transactions (user_id, type, amount, method, ref, status, processed_at)\n      select user_id, 'PRIZE', v_per, 'Prize', coalesce(g.code, ''), 'APPROVED', now()\n      from cards where game_id = p_game and won group by user_id;\n  end if;\n  update games set status = 'finished', finished_at = now(), paid = true, prize = v_prize, draw_on = false where id = p_game;\nend; $$;\n\n-- 3) apply the next game from the queue (loops forever)\ncreate or replace function b13_apply_next(p_game bigint) returns void\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare s settings%rowtype; q jsonb; n int; it jsonb; i int;\nbegin\n  select * into s from settings where id = 1;\n  q := coalesce(s.game_queue, '[]'::jsonb); n := jsonb_array_length(q);\n  if n > 0 then\n    i := coalesce(s.queue_idx, 0) % n; it := q -> i;\n    update games set type = coalesce(it->>'type', 'line'),\n      price = nullif(it->>'price','')::numeric, winner_pct = nullif(it->>'pct','')::int,\n      interval_sec = nullif(it->>'int','')::int, free_prize = nullif(it->>'free_prize','')::numeric,\n      start_at = now() + make_interval(mins => greatest(coalesce(nullif(it->>'wait','')::int, s.gap_min, 10), 1))\n      where id = p_game;\n    update settings set queue_idx = (i + 1) % n where id = 1;\n  else\n    update games set type = coalesce(s.game_type, type, 'line'), price = null, winner_pct = null, interval_sec = null,\n      start_at = now() + make_interval(mins => greatest(coalesce(s.gap_min, 10), 1)) where id = p_game;\n  end if;\nend; $$;\n\n-- 4) the game engine\ndrop function if exists auto_tick();\ncreate or replace function auto_tick() returns text\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare s settings%rowtype; g games%rowtype;\n  n int; v_reg int; v_new bigint; d int[]; ivl interval;\nbegin\n  select * into s from settings where id = 1;\n  if not found or not coalesce(s.app_on, true) then return 'off'; end if;\n  select * into g from games order by id desc limit 1 for update;\n  if not found then return 'nogame'; end if;\n  ivl := make_interval(secs => greatest(coalesce(g.interval_sec, s.interval_sec, 10), 2));\n  d := coalesce(g.drawn, '{}'::int[]);\n\n  if g.status = 'playing' then\n    if coalesce(g.draw_on, true) and (g.last_draw is null or now() >= g.last_draw + ivl) then\n      if coalesce(array_length(d, 1), 0) >= 75 then perform b13_finish(g.id); return 'finished'; end if;\n      loop n := 1 + floor(random() * 75)::int; exit when not (n = any(d)); end loop;\n      update games set drawn = array_append(d, n), last_draw = now() where id = g.id;\n      return 'drawn';\n    end if;\n    return 'wait';\n  elsif g.status = 'claiming' then\n    if now() >= coalesce(g.claim_end, now()) then perform b13_finish(g.id); return 'finished'; end if;\n    return 'claiming';\n  elsif g.status = 'finished' then\n    if coalesce(s.auto_on, false) and now() >= coalesce(g.finished_at, now()) + interval '60 seconds' then\n      insert into games (status, drawn, draw_on) values ('waiting', '{}', false) returning id into v_new;\n      perform b13_apply_next(v_new);\n      update cards set game_id = v_new where game_id is null;\n      return 'new_game';\n    end if;\n    return 'finished_wait';\n  else\n    update cards set game_id = g.id where game_id is null;\n    if not coalesce(s.auto_on, false) then return 'manual'; end if;\n    if g.start_at is null then perform b13_apply_next(g.id); return 'scheduled'; end if;\n    if now() >= g.start_at then\n      select count(*) into v_reg from cards where game_id = g.id and registered;\n      if v_reg > 0 then\n        update games set status = 'playing', drawn = '{}', draw_on = true, last_draw = now(),\n          claim_end = null, finished_at = null, code = substr(md5(random()::text), 1, 8) where id = g.id;\n        return 'started';\n      else\n        update games set start_at = now() + make_interval(mins => greatest(coalesce(s.gap_min, 10), 1)) where id = g.id;\n        return 'no_players';\n      end if;\n    end if;\n    return 'waiting';\n  end if;\nend; $$;\n\n-- 5) OTP (SMS via AfroMessage)\ncreate extension if not exists pg_net with schema extensions;\ncreate table if not exists otps (phone text primary key, code_hash text, purpose text, expires_at timestamptz, attempts int default 0, last_sent timestamptz default now());\ncreate table if not exists sms_config (id int primary key default 1, token text, sender text, identifier text, debug boolean default false);\ninsert into sms_config (id) values (1) on conflict do nothing;\nalter table otps enable row level security;        -- no policy => the browser key cannot read these\nalter table sms_config enable row level security;\n\ncreate or replace function send_otp(p_phone text, p_purpose text) returns json\nlanguage plpgsql security definer set search_path = public, extensions as $$\ndeclare c sms_config%rowtype; v_code text; u users%rowtype; o otps%rowtype;\nbegin\n  select * into u from users where phone = p_phone;\n  if not found then return json_build_object('ok', false, 'error', 'NO_USER'); end if;\n  if p_purpose = 'signup' and coalesce(u.verified, true) then return json_build_object('ok', false, 'error', 'ALREADY'); end if;\n  select * into o from otps where phone = p_phone;\n  if found and o.last_sent > now() - interval '60 seconds' then\n    return json_build_object('ok', false, 'error', 'WAIT', 'wait', ceil(extract(epoch from (o.last_sent + interval '60 seconds' - now())))::int);\n  end if;\n  v_code := lpad((floor(random() * 1000000))::int::text, 6, '0');\n  insert into otps (phone, code_hash, purpose, expires_at, attempts, last_sent)\n    values (p_phone, md5(v_code || p_phone), p_purpose, now() + interval '5 minutes', 0, now())\n    on conflict (phone) do update set code_hash = excluded.code_hash, purpose = excluded.purpose,\n      expires_at = excluded.expires_at, attempts = 0, last_sent = now();\n  select * into c from sms_config where id = 1;\n  if coalesce(c.debug, false) then return json_build_object('ok', true, 'debug_code', v_code); end if;\n  if c.token is null then return json_build_object('ok', false, 'error', 'NO_SMS'); end if;\n  perform net.http_post(\n    url := 'https://api.afromessage.com/api/send',\n    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || c.token),\n    body := jsonb_strip_nulls(jsonb_build_object('from', c.identifier, 'sender', c.sender, 'to', '+251' || right(regexp_replace(p_phone, '\\D', '', 'g'), 9),\n             'message', 'B13 Bingo: ' || v_code || ' is your verification code. Valid for 5 minutes.')));\n  return json_build_object('ok', true);\nend; $$;\n\ncreate or replace function verify_otp(p_phone text, p_code text, p_purpose text) returns json\nlanguage plpgsql security definer set search_path = public as $$\ndeclare o otps%rowtype;\nbegin\n  select * into o from otps where phone = p_phone and purpose = p_purpose for update;\n  if not found or o.expires_at < now() then return json_build_object('ok', false, 'error', 'EXPIRED'); end if;\n  if o.attempts >= 5 then return json_build_object('ok', false, 'error', 'LOCKED'); end if;\n  if o.code_hash <> md5(p_code || p_phone) then\n    update otps set attempts = attempts + 1 where phone = p_phone;\n    return json_build_object('ok', false, 'error', 'BAD_CODE');\n  end if;\n  update users set verified = true where phone = p_phone;\n  delete from otps where phone = p_phone;\n  return json_build_object('ok', true);\nend; $$;\n\ncreate or replace function reset_password(p_phone text, p_code text, p_salt text, p_hash text) returns json\nlanguage plpgsql security definer set search_path = public as $$\ndeclare o otps%rowtype;\nbegin\n  select * into o from otps where phone = p_phone and purpose = 'reset' for update;\n  if not found or o.expires_at < now() then return json_build_object('ok', false, 'error', 'EXPIRED'); end if;\n  if o.attempts >= 5 then return json_build_object('ok', false, 'error', 'LOCKED'); end if;\n  if o.code_hash <> md5(p_code || p_phone) then\n    update otps set attempts = attempts + 1 where phone = p_phone;\n    return json_build_object('ok', false, 'error', 'BAD_CODE');\n  end if;\n  update users set salt = p_salt, hash = p_hash, verified = true where phone = p_phone;\n  delete from otps where phone = p_phone;\n  return json_build_object('ok', true);\nend; $$;\n\ngrant execute on function auto_tick() to anon, authenticated;\ngrant execute on function b13_finish(bigint) to anon, authenticated;\ngrant execute on function b13_apply_next(bigint) to anon, authenticated;\ngrant execute on function send_otp(text, text) to anon, authenticated;\ngrant execute on function verify_otp(text, text, text) to anon, authenticated;\ngrant execute on function reset_password(text, text, text, text) to anon, authenticated;\n\n-- 6) SMS settings (fill in YOUR AfroMessage values, then run)\n-- update sms_config set token = 'YOUR_API_TOKEN', sender = 'YOUR_SENDER_NAME', identifier = 'YOUR_IDENTIFIER_ID' where id = 1;\n-- Testing without SMS (shows the code on screen — turn OFF for real use):\n-- update sms_config set debug = true where id = 1;\n\n-- 7) optional: run the engine 24/7 even when nobody has the app open\n-- create extension if not exists pg_cron;\n-- select cron.schedule('b13_auto_tick', '5 seconds', 'select auto_tick()');\n\n-- 7b) cards per player: maximum 6 (server-side)\nupdate settings set max_cards = 6 where max_cards is null or max_cards > 6;\ncreate or replace function b13_clamp_max() returns trigger language plpgsql as $$ begin if new.max_cards is null or new.max_cards > 6 then new.max_cards := 6; end if; return new; end; $$;\ndrop trigger if exists b13_clamp_max_t on settings;\ncreate trigger b13_clamp_max_t before insert or update on settings for each row execute function b13_clamp_max();\n\n-- 7c) change password (checks the old password for the given phone; 5 wrong tries => 10 min lock)\ncreate table if not exists pw_tries (phone text primary key, n int default 0, since timestamptz default now());\nalter table pw_tries enable row level security;\ncreate or replace function change_password_v2(p_phone text, p_old_hash text, p_salt text, p_hash text) returns json\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare u users%rowtype; t pw_tries%rowtype;\nbegin\n  select * into t from pw_tries where phone = p_phone;\n  if found and t.since < now() - interval '10 minutes' then delete from pw_tries where phone = p_phone; t.n := 0; end if;\n  if coalesce(t.n, 0) >= 5 then return json_build_object('ok', false, 'error', 'LOCKED'); end if;\n  select * into u from users where phone = p_phone for update;\n  if not found then return json_build_object('ok', false, 'error', 'NO_USER'); end if;\n  if u.hash is distinct from p_old_hash then\n    insert into pw_tries (phone, n, since) values (p_phone, 1, now()) on conflict (phone) do update set n = pw_tries.n + 1;\n    return json_build_object('ok', false, 'error', 'WRONG');\n  end if;\n  update users set salt = p_salt, hash = p_hash where phone = p_phone;\n  delete from pw_tries where phone = p_phone;\n  return json_build_object('ok', true);\nend; $$;\ngrant execute on function change_password_v2(text, text, text, text) to anon, authenticated;\n\n-- 8) IMPORTANT: refresh the API cache so the new columns/functions are visible\nnotify pgrst, 'reload schema';\n";
+const SETUP_SQL = "-- ===== B13 BINGO v8 — Supabase SQL (run once; safe to re-run) =====\n\n-- 1) columns\nalter table settings add column if not exists auto_on boolean default false;\nalter table settings add column if not exists gap_min int default 10;\nalter table settings add column if not exists game_type text default 'line';\nalter table settings add column if not exists game_queue jsonb default '[]'::jsonb;\nalter table settings add column if not exists queue_idx int default 0;\nalter table games add column if not exists start_at timestamptz;\nalter table games add column if not exists paid boolean default false;\nalter table games add column if not exists prize numeric default 0;\nalter table games add column if not exists price numeric;\nalter table games add column if not exists winner_pct int;\nalter table games add column if not exists interval_sec int;\nalter table games add column if not exists free_prize numeric;\nalter table settings add column if not exists free_prize numeric default 0;\nalter table settings add column if not exists notice text default '';\nalter table settings add column if not exists payment_telebirr text default '0987215758';\nalter table settings add column if not exists payment_cbe text default '1000066910133';\nalter table transactions add column if not exists approved_by bigint references users(id);\nalter table transactions add column if not exists created_at timestamptz default now();\nalter table transactions drop constraint if exists transactions_type_check;\nalter table games drop constraint if exists games_type_check;\nalter table settings drop constraint if exists settings_game_type_check;\nalter table cards alter column game_id drop not null;\nalter table users add column if not exists verified boolean default true;\n\n-- 2) game finish: everybody whose bingo came FIRST (same moment) splits the full prize; later bingos (within the 30s) get a consolation (default 10% of the prize each)\nalter table cards add column if not exists won_at timestamptz;\nalter table settings add column if not exists consol_pct int default 10;\nalter table settings add column if not exists first_win_sec int default 2;\ncreate or replace function b13_won_at() returns trigger language plpgsql as $$\nbegin\n  if new.won and not coalesce(old.won, false) and new.won_at is null then new.won_at := clock_timestamp(); end if;\n  return new;\nend; $$;\ndrop trigger if exists b13_won_at_t on cards;\ncreate trigger b13_won_at_t before update on cards for each row execute function b13_won_at();\n\ncreate or replace function b13_finish(p_game bigint) returns void\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare g games%rowtype; s settings%rowtype; v_wn int; v_pool numeric; v_prize numeric; v_price numeric;\n  v_t0 timestamptz; v_win interval; v_n1 int; v_per numeric; v_n2 int; v_c numeric := 0; v_cap numeric; v_cp int;\nbegin\n  select * into s from settings where id = 1;\n  select * into g from games where id = p_game for update;\n  if not found or g.status = 'finished' then return; end if;\n  select coalesce(sum(coalesce(price, g.price, s.price)), 0) into v_pool from cards where game_id = p_game and registered;\n  select count(distinct user_id), min(won_at) into v_wn, v_t0 from cards where game_id = p_game and won;\n  v_price := coalesce(g.price, s.price, 0);\n  if v_price = 0 then v_prize := coalesce(g.free_prize, s.free_prize, 0);\n  else v_prize := floor(v_pool * coalesce(g.winner_pct, s.winner_pct, 70) / 100); end if;\n  v_cp := coalesce(s.consol_pct, 10);\n  v_win := make_interval(secs => greatest(coalesce(s.first_win_sec, 2), 0));\n  v_n2 := 0;\n  if v_wn > 0 and not coalesce(g.paid, false) then\n    create temp table if not exists b13_first_tmp (user_id bigint) on commit drop;\n    delete from b13_first_tmp;\n    -- FIRST group = winners whose bingo came at the same moment as the very first one\n    insert into b13_first_tmp\n      select distinct user_id from cards\n      where game_id = p_game and won and (won_at is null or v_t0 is null or won_at <= v_t0 + v_win);\n    select count(*) into v_n1 from b13_first_tmp;\n    v_per := floor(v_prize / greatest(v_n1, 1));\n    update users u set balance = u.balance + v_per where u.id in (select user_id from b13_first_tmp);\n    insert into transactions (user_id, type, amount, method, ref, status, processed_at)\n      select user_id, 'PRIZE', v_per, 'Prize', coalesce(g.code, ''), 'APPROVED', now() from b13_first_tmp;\n    -- later bingos = consolation\n    v_n2 := v_wn - v_n1;\n    if v_n2 > 0 and v_cp > 0 then\n      v_c := floor(v_prize * v_cp / 100);\n      if v_price > 0 then v_cap := floor(greatest(v_pool - v_prize, 0) / v_n2); v_c := least(v_c, v_cap); end if;\n      if v_c > 0 then\n        update users u set balance = u.balance + v_c\n          where u.id in (select distinct user_id from cards where game_id = p_game and won and user_id not in (select user_id from b13_first_tmp));\n        insert into transactions (user_id, type, amount, method, ref, status, processed_at)\n          select user_id, 'PRIZE', v_c, 'Prize', coalesce(g.code, ''), 'APPROVED', now()\n          from cards where game_id = p_game and won and user_id not in (select user_id from b13_first_tmp) group by user_id;\n      else v_n2 := 0; end if;\n    else v_n2 := 0; end if;\n    v_prize := v_per * v_n1;\n  end if;\n  -- prize column = total paid out (first group + consolations)\n  update games set status = 'finished', finished_at = now(), paid = true, prize = v_prize + v_c * v_n2, draw_on = false where id = p_game;\nend; $$;\n\n-- 3) apply the next game from the queue (loops forever)\ncreate or replace function b13_apply_next(p_game bigint) returns void\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare s settings%rowtype; q jsonb; n int; it jsonb; i int;\nbegin\n  select * into s from settings where id = 1;\n  q := coalesce(s.game_queue, '[]'::jsonb); n := jsonb_array_length(q);\n  if n > 0 then\n    i := coalesce(s.queue_idx, 0) % n; it := q -> i;\n    update games set type = coalesce(it->>'type', 'line'),\n      price = nullif(it->>'price','')::numeric, winner_pct = nullif(it->>'pct','')::int,\n      interval_sec = nullif(it->>'int','')::int, free_prize = nullif(it->>'free_prize','')::numeric,\n      start_at = now() + make_interval(mins => greatest(coalesce(nullif(it->>'wait','')::int, s.gap_min, 10), 1))\n      where id = p_game;\n    update settings set queue_idx = (i + 1) % n where id = 1;\n  else\n    update games set type = coalesce(s.game_type, type, 'line'), price = null, winner_pct = null, interval_sec = null,\n      start_at = now() + make_interval(mins => greatest(coalesce(s.gap_min, 10), 1)) where id = p_game;\n  end if;\nend; $$;\n\n-- 4) the game engine\ndrop function if exists auto_tick();\ncreate or replace function auto_tick() returns text\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare s settings%rowtype; g games%rowtype;\n  n int; v_reg int; v_new bigint; d int[]; ivl interval;\nbegin\n  select * into s from settings where id = 1;\n  if not found or not coalesce(s.app_on, true) then return 'off'; end if;\n  select * into g from games order by id desc limit 1 for update;\n  if not found then return 'nogame'; end if;\n  ivl := make_interval(secs => greatest(coalesce(g.interval_sec, s.interval_sec, 10), 2));\n  d := coalesce(g.drawn, '{}'::int[]);\n\n  if g.status = 'playing' then\n    if coalesce(g.draw_on, true) and (g.last_draw is null or now() >= g.last_draw + ivl) then\n      if coalesce(array_length(d, 1), 0) >= 75 then perform b13_finish(g.id); return 'finished'; end if;\n      loop n := 1 + floor(random() * 75)::int; exit when not (n = any(d)); end loop;\n      update games set drawn = array_append(d, n), last_draw = now() where id = g.id;\n      return 'drawn';\n    end if;\n    return 'wait';\n  elsif g.status = 'claiming' then\n    if now() >= coalesce(g.claim_end, now()) then perform b13_finish(g.id); return 'finished'; end if;\n    return 'claiming';\n  elsif g.status = 'finished' then\n    if coalesce(s.auto_on, false) and now() >= coalesce(g.finished_at, now()) + interval '60 seconds' then\n      insert into games (status, drawn, draw_on) values ('waiting', '{}', false) returning id into v_new;\n      perform b13_apply_next(v_new);\n      update cards set game_id = v_new where game_id is null;\n      return 'new_game';\n    end if;\n    return 'finished_wait';\n  else\n    update cards set game_id = g.id where game_id is null;\n    if not coalesce(s.auto_on, false) then return 'manual'; end if;\n    if g.start_at is null then perform b13_apply_next(g.id); return 'scheduled'; end if;\n    if now() >= g.start_at then\n      select count(*) into v_reg from cards where game_id = g.id and registered;\n      if v_reg > 0 then\n        update games set status = 'playing', drawn = '{}', draw_on = true, last_draw = now(),\n          claim_end = null, finished_at = null, code = substr(md5(random()::text), 1, 8) where id = g.id;\n        return 'started';\n      else\n        update games set start_at = now() + make_interval(mins => greatest(coalesce(s.gap_min, 10), 1)) where id = g.id;\n        return 'no_players';\n      end if;\n    end if;\n    return 'waiting';\n  end if;\nend; $$;\n\n-- 5) OTP (SMS via AfroMessage)\ncreate extension if not exists pg_net with schema extensions;\ncreate table if not exists otps (phone text primary key, code_hash text, purpose text, expires_at timestamptz, attempts int default 0, last_sent timestamptz default now());\ncreate table if not exists sms_config (id int primary key default 1, token text, sender text, identifier text, debug boolean default false);\ninsert into sms_config (id) values (1) on conflict do nothing;\nalter table otps enable row level security;        -- no policy => the browser key cannot read these\nalter table sms_config enable row level security;\n\ncreate or replace function send_otp(p_phone text, p_purpose text) returns json\nlanguage plpgsql security definer set search_path = public, extensions as $$\ndeclare c sms_config%rowtype; v_code text; u users%rowtype; o otps%rowtype;\nbegin\n  select * into u from users where phone = p_phone;\n  if not found then return json_build_object('ok', false, 'error', 'NO_USER'); end if;\n  if p_purpose = 'signup' and coalesce(u.verified, true) then return json_build_object('ok', false, 'error', 'ALREADY'); end if;\n  select * into o from otps where phone = p_phone;\n  if found and o.last_sent > now() - interval '60 seconds' then\n    return json_build_object('ok', false, 'error', 'WAIT', 'wait', ceil(extract(epoch from (o.last_sent + interval '60 seconds' - now())))::int);\n  end if;\n  v_code := lpad((floor(random() * 1000000))::int::text, 6, '0');\n  insert into otps (phone, code_hash, purpose, expires_at, attempts, last_sent)\n    values (p_phone, md5(v_code || p_phone), p_purpose, now() + interval '5 minutes', 0, now())\n    on conflict (phone) do update set code_hash = excluded.code_hash, purpose = excluded.purpose,\n      expires_at = excluded.expires_at, attempts = 0, last_sent = now();\n  select * into c from sms_config where id = 1;\n  if coalesce(c.debug, false) then return json_build_object('ok', true, 'debug_code', v_code); end if;\n  if c.token is null then return json_build_object('ok', false, 'error', 'NO_SMS'); end if;\n  perform net.http_post(\n    url := 'https://api.afromessage.com/api/send',\n    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || c.token),\n    body := jsonb_strip_nulls(jsonb_build_object('from', c.identifier, 'sender', c.sender, 'to', '+251' || right(regexp_replace(p_phone, '\\D', '', 'g'), 9),\n             'message', 'B13 Bingo: ' || v_code || ' is your verification code. Valid for 5 minutes.')));\n  return json_build_object('ok', true);\nend; $$;\n\ncreate or replace function verify_otp(p_phone text, p_code text, p_purpose text) returns json\nlanguage plpgsql security definer set search_path = public as $$\ndeclare o otps%rowtype;\nbegin\n  select * into o from otps where phone = p_phone and purpose = p_purpose for update;\n  if not found or o.expires_at < now() then return json_build_object('ok', false, 'error', 'EXPIRED'); end if;\n  if o.attempts >= 5 then return json_build_object('ok', false, 'error', 'LOCKED'); end if;\n  if o.code_hash <> md5(p_code || p_phone) then\n    update otps set attempts = attempts + 1 where phone = p_phone;\n    return json_build_object('ok', false, 'error', 'BAD_CODE');\n  end if;\n  update users set verified = true where phone = p_phone;\n  delete from otps where phone = p_phone;\n  return json_build_object('ok', true);\nend; $$;\n\ncreate or replace function reset_password(p_phone text, p_code text, p_salt text, p_hash text) returns json\nlanguage plpgsql security definer set search_path = public as $$\ndeclare o otps%rowtype;\nbegin\n  select * into o from otps where phone = p_phone and purpose = 'reset' for update;\n  if not found or o.expires_at < now() then return json_build_object('ok', false, 'error', 'EXPIRED'); end if;\n  if o.attempts >= 5 then return json_build_object('ok', false, 'error', 'LOCKED'); end if;\n  if o.code_hash <> md5(p_code || p_phone) then\n    update otps set attempts = attempts + 1 where phone = p_phone;\n    return json_build_object('ok', false, 'error', 'BAD_CODE');\n  end if;\n  update users set salt = p_salt, hash = p_hash, verified = true where phone = p_phone;\n  delete from otps where phone = p_phone;\n  return json_build_object('ok', true);\nend; $$;\n\ngrant execute on function auto_tick() to anon, authenticated;\ngrant execute on function b13_finish(bigint) to anon, authenticated;\ngrant execute on function b13_apply_next(bigint) to anon, authenticated;\ngrant execute on function send_otp(text, text) to anon, authenticated;\ngrant execute on function verify_otp(text, text, text) to anon, authenticated;\ngrant execute on function reset_password(text, text, text, text) to anon, authenticated;\n\n-- 6) SMS settings (fill in YOUR AfroMessage values, then run)\n-- update sms_config set token = 'YOUR_API_TOKEN', sender = 'YOUR_SENDER_NAME', identifier = 'YOUR_IDENTIFIER_ID' where id = 1;\n-- Testing without SMS (shows the code on screen — turn OFF for real use):\n-- update sms_config set debug = true where id = 1;\n\n-- 7) optional: run the engine 24/7 even when nobody has the app open\n-- create extension if not exists pg_cron;\n-- select cron.schedule('b13_auto_tick', '5 seconds', 'select auto_tick()');\n\n-- 7b) cards per player: maximum 6 (server-side)\nupdate settings set max_cards = 6 where max_cards is null or max_cards > 6;\ncreate or replace function b13_clamp_max() returns trigger language plpgsql as $$ begin if new.max_cards is null or new.max_cards > 6 then new.max_cards := 6; end if; return new; end; $$;\ndrop trigger if exists b13_clamp_max_t on settings;\ncreate trigger b13_clamp_max_t before insert or update on settings for each row execute function b13_clamp_max();\n\n-- 7c) change password (checks the old password for the given phone; 5 wrong tries => 10 min lock)\ncreate table if not exists pw_tries (phone text primary key, n int default 0, since timestamptz default now());\nalter table pw_tries enable row level security;\ncreate or replace function change_password_v2(p_phone text, p_old_hash text, p_salt text, p_hash text) returns json\nlanguage plpgsql security definer set search_path = public as $$\n#variable_conflict use_column\ndeclare u users%rowtype; t pw_tries%rowtype;\nbegin\n  select * into t from pw_tries where phone = p_phone;\n  if found and t.since < now() - interval '10 minutes' then delete from pw_tries where phone = p_phone; t.n := 0; end if;\n  if coalesce(t.n, 0) >= 5 then return json_build_object('ok', false, 'error', 'LOCKED'); end if;\n  select * into u from users where phone = p_phone for update;\n  if not found then return json_build_object('ok', false, 'error', 'NO_USER'); end if;\n  if u.hash is distinct from p_old_hash then\n    insert into pw_tries (phone, n, since) values (p_phone, 1, now()) on conflict (phone) do update set n = pw_tries.n + 1;\n    return json_build_object('ok', false, 'error', 'WRONG');\n  end if;\n  update users set salt = p_salt, hash = p_hash where phone = p_phone;\n  delete from pw_tries where phone = p_phone;\n  return json_build_object('ok', true);\nend; $$;\ngrant execute on function change_password_v2(text, text, text, text) to anon, authenticated;\n\n-- 8) IMPORTANT: refresh the API cache so the new columns/functions are visible\nnotify pgrst, 'reload schema';\n";
 let dbMiss = [], admTab = 'game';
 function renderDbWarn() {
   const el = $('dbWarn'); if (!el) return;
@@ -3574,15 +3828,22 @@ const openDrawer = () => {
   if (!was) pushB13({ kind: 'drawer' });
 };
 const closeDrawer = () => { $('dBg').classList.add('hidden'); $('drawer').classList.remove('open'); };
-function openWallet(m) {
-  closeDrawer();
-  go('wallet');
+function wTab(m) {
+  if (!['dep', 'wd', 'tr'].includes(m)) m = 'dep';
   $('wDep').classList.toggle('hidden', m !== 'dep');
   $('wWd').classList.toggle('hidden', m !== 'wd');
   $('wTr').classList.toggle('hidden', m !== 'tr');
-  if (m === 'hist') $('myTx').scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('#wTabs .wtab').forEach(b => b.classList.toggle('on', b.dataset.w === m));
+  const t = $({ dep: 'wDep', wd: 'wWd', tr: 'wTr' }[m]);
+  if (t && t.scrollIntoView) { try { t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
 }
-
+window.wTab = wTab;
+function openWallet(m) {
+  closeDrawer();
+  go('wallet');
+  if (m === 'hist') { $('myTx').scrollIntoView({ behavior: 'smooth' }); return; }
+  wTab(m || 'dep');
+}
 // ===================== HELPERS =====================
 const isGA = () => cur && ['ADMIN_GAME','OWNER'].includes(cur.role);
 const isFA = () => cur && ['ADMIN_FINANCE','OWNER'].includes(cur.role);
@@ -4413,6 +4674,7 @@ function renderProfile() {
   $('pfName').textContent = nm; $('pfPhone').textContent = cur.phone;
   $('pfRole').textContent = cur.role === 'OWNER' ? '👑 ባለቤት' : cur.role === 'ADMIN_FINANCE' ? '💰 የሒሳብ አድሚን' : cur.role === 'ADMIN_GAME' ? '🎮 የጨዋታ አድሚን' : 'ተጫዋች';
   $('pfBal').textContent = fmt(cur.balance);
+  if ($('walletBal')) $('walletBal').textContent = fmt(cur.balance);
   $('pfCards').textContent = cards.length; $('pfWon').textContent = cards.filter(c => c.won).length;
   $('pfAdm').classList.toggle('hidden', !['OWNER', 'ADMIN_GAME', 'ADMIN_FINANCE'].includes(cur.role));
   $('pfOwn').classList.toggle('hidden', cur.role !== 'OWNER');
@@ -4673,15 +4935,66 @@ async function removeAdmin(id) {
 function oTab(t) {
   oTabNow = t;
   document.querySelectorAll('.otab[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  ['fin','bingo','admstat','hist','keno','avatar','staff','users','notice','safe'].forEach(x => {
+  ['fin','bingo','admstat','hist','keno','avatar','staff','users','payments','notice','safe'].forEach(x => {
     const el = $('ot-' + x); if (el) el.classList.toggle('hidden', x !== t);
   });
   if (t === 'notice') { const e = $('noticeTxt'); if (e && document.activeElement !== e) e.value = settings?.notice || ''; return; }
+  if (t === 'payments') { fillPaymentAccountFields(); return; }
   renderOwner(true);
 }
 
 // ---- owner announcement (shown to all users in the game-info box) ----
-const DEFAULT_INFO = 'መረጃ፦ ቴሌብር (0987215758) እና ንግድ ባንክ (1000066910133) ደረሰኝ በሙሉ ወደ አፕሊኬሽኑ በማስገባት ገቢ (deposit) ማድረግ ትችላላችሁ።';
+function paymentAccount(kind) {
+  const fallback = kind === 'telebirr' ? '0987215758' : '1000066910133';
+  const key = kind === 'telebirr' ? 'payment_telebirr' : 'payment_cbe';
+  return String(settings?.[key] || fallback).trim();
+}
+function copyDepositAccount(kind) { copy(paymentAccount(kind)); }
+function fillPaymentAccountFields() {
+  const t = $('payTelebirr'), c = $('payCbe');
+  if (t && document.activeElement !== t) t.value = paymentAccount('telebirr');
+  if (c && document.activeElement !== c) c.value = paymentAccount('cbe');
+}
+function renderDepositAccounts() {
+  const t = $('walletTelebirr'), c = $('walletCbe');
+  if (t) t.textContent = paymentAccount('telebirr');
+  if (c) c.textContent = paymentAccount('cbe');
+}
+async function savePaymentAccounts() {
+  if (cur?.role !== 'OWNER') return toast('ይህን ማድረግ የሚችለው Owner ብቻ ነው', 'e');
+  const telebirr = ($('payTelebirr')?.value || '').trim();
+  const cbe = ($('payCbe')?.value || '').trim();
+  const status = $('paymentSaveStatus'), btn = $('btnSavePaymentAccounts');
+  if (!/^\d{9,20}$/.test(telebirr)) return toast('ትክክለኛ የTelebirr ቁጥር ያስገቡ', 'e');
+  if (!/^\d{8,24}$/.test(cbe)) return toast('ትክክለኛ የCBE አካውንት ቁጥር ያስገቡ', 'e');
+  if (btn) { btn.disabled = true; btn.textContent = '... በማስቀመጥ ላይ'; }
+  if (status) status.textContent = '';
+  try {
+    const { error } = await sb.from('settings').update({
+      payment_telebirr: telebirr, payment_cbe: cbe
+    }).eq('id', 1);
+    if (error) {
+      if (status) status.textContent = 'አልተቀመጠም — የSupabase SQL setup ያሂዱ።';
+      return toast(isSchemaErr(error) ? 'payment_telebirr / payment_cbe columns የሉም — SETUP_SQL ያሂዱ' : dbMsg(error), 'e');
+    }
+    settings = settings || {};
+    settings.payment_telebirr = telebirr;
+    settings.payment_cbe = cbe;
+    renderDepositAccounts();
+    applyNotice();
+    if (status) status.textContent = '✓ በትክክል ተቀምጧል';
+    toast('✓ የክፍያ አካውንቶች ተዘምነዋል');
+  } catch (e) {
+    if (status) status.textContent = 'የኔትወርክ ስህተት — እንደገና ይሞክሩ';
+    toast('ማስቀመጥ አልተሳካም', 'e');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✓ የክፍያ ቁጥሮችን አስቀምጥ'; }
+  }
+}
+function defaultPaymentInfo() {
+  return `መረጃ፦ ቴሌብር (${paymentAccount('telebirr')}) እና ንግድ ባንክ (${paymentAccount('cbe')}) ደረሰኝ በሙሉ ወደ አፕሊኬሽኑ በማስገባት ገቢ (deposit) ማድረግ ትችላላችሁ።`;
+}
+const DEFAULT_INFO = defaultPaymentInfo();
 function toggleDesc() {
   const el = $('giDesc'), b = $('giDescTgl'); if (!el || !b) return;
   const open = el.dataset.open === '1';
@@ -4714,7 +5027,7 @@ function applyNotice() {
   const el = $('giDesc'); if (!el) return;
   const n = (settings?.notice || '').trim();
   if (n) { el.removeAttribute('data-i'); if (el.textContent !== n) el.textContent = n; }
-  else if (!el.hasAttribute('data-i')) { el.setAttribute('data-i', 'gi_desc'); el.textContent = DEFAULT_INFO; }
+  else if (!el.hasAttribute('data-i')) { el.setAttribute('data-i', 'gi_desc'); el.textContent = defaultPaymentInfo(); }
   syncDescClamp();
 }
 async function setNotice(txt) {
@@ -4731,6 +5044,7 @@ function resetNotice() { $('noticeTxt').value = ''; setNotice(''); }
 async function loadSettings() {
   const { data } = await sb.from('settings').select('*').eq('id', 1).single();
   settings = data || { price: 50, interval_sec: 6, max_cards: 6, winner_pct: 70, app_on: true };
+  renderDepositAccounts();
   if (!(Number(settings.max_cards) >= 1) || Number(settings.max_cards) > MAX_CARDS_LIMIT) settings.max_cards = MAX_CARDS_LIMIT;
 }
 async function loadGame() {
@@ -4797,8 +5111,23 @@ async function syncGame(full = true) {
   }
 }
 
+function updGiCd() {
+  const el = document.getElementById('giCd'); if (!el || !game) return;
+  const st = game.status, mm = n => String(n).padStart(2, '0');
+  const wait = ['waiting','ready','preparing'].includes(st);
+  let txt = '—', cls = 'text-blue-400';
+  if (wait && game.start_at) {
+    const sec = Math.max(0, Math.ceil((new Date(game.start_at) - Date.now()) / 1000));
+    txt = sec > 0 ? 'ጨዋታው በ ' + mm(Math.floor(sec / 60)) + ':' + mm(sec % 60) + ' ውስጥ ይጀምራል' : 'ጨዋታ በመጀመር ላይ…';
+  } else if (st === 'playing') { txt = '🎲 ጨዋታ እየተካሄደ ነው'; cls = 'text-emerald-400'; }
+  else if (st === 'claiming') { txt = '🏆 ቢንጎ ተብሏል'; cls = 'text-amber-400'; }
+  else if (st === 'finished') { txt = '🏁 ተጠናቋል — ቀጣይ በቅርቡ'; cls = 'text-slate-400'; }
+  el.textContent = txt;
+  const w = document.getElementById('giCdWrap'); if (w) w.className = cls + ' font-bold';
+}
 function updCountdown0() {
   if (!game) return;
+  try { updGiCd(); } catch(e) {}
   const el = $('nextMsg'), wait = ['waiting','ready','preparing'].includes(game.status);
   if (wait && game.start_at && settings?.auto_on) {
     el.classList.add('hidden');   // start countdown hidden from players
@@ -4938,6 +5267,8 @@ function render() {
   if (!cur) return;
   $('dBal').textContent = fmt(cur.balance) + ' ብር';
   $('hBal').textContent = fmt(cur.balance) + ' ብር';
+  if ($('walletBal')) $('walletBal').textContent = fmt(cur.balance);
+  if ($('pfBal')) $('pfBal').textContent = fmt(cur.balance);
   $('dName').textContent = cur.name;
   $('dPhone').textContent = cur.phone;
   if (page === 'profile') renderProfile();
@@ -4962,12 +5293,18 @@ function render() {
   $('giStatus').className = ['waiting','ready','preparing'].includes(game?.status) ? 'text-blue-400' : ['playing','claiming'].includes(game?.status) ? 'text-emerald-400' : 'text-slate-400';
   $('giType').textContent = GT[game?.type] || GT.line;
   $('giPrice').textContent = gamePrice() === 0 ? tr('ነፃ (ቦነስ)') : '$' + fmt(gamePrice());
+  try { updGiCd(); } catch(e) {}
   $('giPlayers').textContent = (settings?.game_queue || []).length || (game ? 1 : 0); // number of games
   $('giPrize').textContent = '$' + fmt(prize);
+  { const cp = Number(settings?.consol_pct ?? 10); const el = $('giConsol'); if (el) el.textContent = '$' + fmt(Math.floor(prize * cp / 100)); }
   if (isGA()) updAdminLive(reg, pool, prize);
   $('tBingo').innerHTML = chips(gameCards.filter(c => c.won), 'gr');
   $('tBlock').innerHTML = chips(gameCards.filter(c => c.locked), 'rd');
-  $('tWin').innerHTML = chips(gameCards.filter(c => c.won), 'am', '★ ');
+  { const _w = gameCards.filter(c => c.won).sort((x, y) => (x.won_at ? +new Date(x.won_at) : 0) - (y.won_at ? +new Date(y.won_at) : 0) || x.id - y.id);
+    const _t0 = _w.length && _w[0].won_at ? +new Date(_w[0].won_at) : 0, _win = Number(settings?.first_win_sec ?? 2) * 1000;
+    const _f = _w.filter(c => !c.won_at || !_t0 || +new Date(c.won_at) <= _t0 + _win);
+    const _o = _w.filter(c => !_f.includes(c));
+    $('tWin').innerHTML = _w.length ? chips(_f, 'am', '🏆 ') + chips(_o, 'gr', '🎖 ') : chips([], 'am'); }
 
   $('finMsg').classList.toggle('hidden', game?.status !== 'finished');
   $('claimMsg').classList.toggle('hidden', game?.status !== 'claiming');
@@ -5060,6 +5397,7 @@ function renderCards() {
     return b.id - a.id;
   });
 
+  const _sc = $('bingoScroll'), _st = _sc ? _sc.scrollTop : 0;
   box.innerHTML = list.map(c => {
     const nx = !c.game_id;
     let b;
@@ -5088,6 +5426,7 @@ function renderCards() {
       <div class="pg">${cells}</div>
     </div>`;
   }).join('');
+  if (_sc && _sc.scrollTop !== _st) _sc.scrollTop = _st;
 }
 
 let _myTx = [], txF = 'all';
@@ -5373,6 +5712,7 @@ async function renderOwner(force) {
       : '<p class="text-slate-400 text-center py-3">ምንም አድሚን የለም</p>';
   }
   if (oTabNow === 'users') renderOwnerUsers();
+  if (oTabNow === 'payments') fillPaymentAccountFields();
 }
 
 function renderOwnerUsers() {
