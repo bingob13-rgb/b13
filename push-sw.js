@@ -1,7 +1,7 @@
 self.addEventListener('push', e => {
   const d = e.data ? e.data.json() : {};
   e.waitUntil(self.registration.showNotification(d.title || 'B13 Bingo', {
-    body: d.body || '', tag: d.tag, renotify: !!d.tag, vibrate: [200, 100, 200]
+    body: d.body || '', icon: 'icons/b13_icon_192.png', tag: d.tag, renotify: !!d.tag, vibrate: [200, 100, 200]
   }));
 });
 self.addEventListener('notificationclick', e => {
