@@ -1763,6 +1763,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 </script>
 <style>
 /* owner categories: vertical list */
+#pg-owner:not([data-view="one"]) [id^="ot-"], #pg-owner:not([data-view="one"]) #oBack, #pg-owner[data-view="one"] #oNav { display:none !important; }
 #oNav { display:flex; flex-direction:column; gap:4px; padding:8px; }
 #pg-owner #oNav .otab { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:7px 12px; border:0; border-radius:14px; background:transparent; color:inherit; font-size:14px; font-weight:700; text-align:left; box-shadow:none; transform:none; }
 #oNav .otab i { font-style:normal; font-size:18px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(127,150,190,.16); flex:none; }
@@ -2002,7 +2003,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
         <button class="prow" onclick="window.open(TG_LINK,'_blank')"><i>✈️</i><span>Telegram — ያግኙን</span><em>›</em></button>
         <button class="prow" onclick="copy('0987215758')"><i>📱</i><span>0987215758 (ቅዳ)</span><em>›</em></button>
         <button id="pfAdm" class="prow hidden" onclick="go('admin')"><i>🛡️</i><span>አድሚን ፓነል</span><em>›</em></button>
-        <button id="pfOwn" class="prow hidden" onclick="go('owner')"><i>👑</i><span>ኦነር ዳሽቦርድ</span><em>›</em></button>
+        <button id="pfOwn" class="prow hidden" onclick="showOwnerMenu();go('owner')"><i>👑</i><span>ኦነር ዳሽቦርድ</span><em>›</em></button>
       </div>
       <div class="pf-sec">ቅንብሮች</div>
       <div class="card pf-list">
@@ -2184,7 +2185,8 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 
     <!-- OWNER -->
     <div id="pg-owner" class="hidden space-y-3 max-w-2xl mx-auto">
-      <div id="oNav" class="card">
+      <button id="oBack" type="button" class="btn b-p w-full" onclick="showOwnerMenu()">← ወደ ምድቦች ተመለስ</button>
+<div id="oNav" class="card">
         <button class="otab on" data-t="fin" onclick="pickOwnerTab('fin')"><i>💰</i><span>ገቢ እና ወጪ</span><em>›</em></button>
         <button class="otab" data-t="bingo" onclick="pickOwnerTab('bingo')"><i>🎱</i><span>ቢንጎ ስታት</span><em>›</em></button>
         <button class="otab" data-t="admstat" onclick="pickOwnerTab('admstat')"><i>🛡️</i><span>አድሚን ስታት</span><em>›</em></button>
@@ -2305,6 +2307,14 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
         </div>
       </div>
       <div id="ot-notice" class="hidden glass p-4 space-y-3">
+<div class="card p-4 space-y-2">
+  <div class="font-bold">📣 ማሳወቂያ ላክ (ለሁሉም ስልክ)</div>
+  <input id="pushTitle" class="inp w-full" maxlength="80" placeholder="ርዕስ">
+  <textarea id="pushBody" class="inp w-full" rows="3" maxlength="300" placeholder="መልእክት"></textarea>
+  <input id="pushKey" class="inp w-full" type="password" placeholder="የመላኪያ ኮድ (PUSH_SECRET)">
+  <button id="pushBtn" type="button" class="btn b-p w-full" onclick="sendBroadcast()">ላክ</button>
+  <div id="pushResult" class="text-sm"></div>
+</div>
         <div><h3 class="font-bold text-sm text-amber-300">📢 ማስታወቂያ (ለሁሉም ተጠቃሚዎች)</h3>
         <p class="text-[11px] text-slate-400">እዚህ የሚጽፉት መልዕክት በሁሉም ተጠቃሚዎች የጨዋታ መረጃ ቦታ ላይ ይታያል። ባዶ ከተዉት ነባሩ መረጃ ይታያል።</p></div>
         <textarea id="noticeTxt" rows="5" maxlength="500" class="inp" placeholder="ለምሳሌ፦ ለዛሬ ጨዋታው አብቅቷል — መልካም አዳር!"></textarea>
@@ -2369,7 +2379,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
       <div class="flex justify-between items-center"><span>✈️ Telegram</span><button onclick="window.open(TG_LINK,'_blank')" class="text-blue-400 font-bold">Open</button></div></div>
     <div class="card p-4 flex items-center justify-between"><span data-i="r_title">📘 የጨዋታ ደንቦችና ሕጎች</span><button onclick="openM('mRules')" class="text-blue-400 font-bold" data-i="r_read">አንብብ</button></div>
     <button id="dAdm" onclick="closeDrawer();go('admin')" class="hidden w-full py-3 bg-blue-500/20 text-blue-400 font-bold rounded-xl" data-i="d_admin">🛡️ አድሚን ፓነል</button>
-    <button id="dOwn" onclick="closeDrawer();go('owner')" class="hidden w-full py-3 bg-amber-500/20 text-amber-500 font-bold rounded-xl" data-i="d_owner">👑 ኦነር ዳሽቦርድ</button>
+    <button id="dOwn" onclick="closeDrawer();showOwnerMenu();go('owner')" class="hidden w-full py-3 bg-amber-500/20 text-amber-500 font-bold rounded-xl" data-i="d_owner">👑 ኦነር ዳሽቦርድ</button>
     <div class="text-center pt-1"><button onclick="logout()" class="btn b-bad !w-auto px-10">⎋ Logout</button></div>
   </div>
 </div>
@@ -5101,10 +5111,36 @@ async function removeAdmin(id) {
   renderOwner(true);
 }
 
+async function sendBroadcast() {
+  const title = $('pushTitle').value.trim(), body = $('pushBody').value.trim(), key = $('pushKey').value.trim();
+  const out = $('pushResult'), btn = $('pushBtn');
+  if (!title || !body || !key) { out.textContent = 'ርዕስ፣ መልእክት እና ኮድ ይሙሉ'; return; }
+  btn.disabled = true; out.textContent = 'በመላክ ላይ…';
+  const forget = () => { try { localStorage.removeItem('b13_push_key'); } catch (e) {} };
+  try {
+    const { data, error } = await sb.functions.invoke('send-push', { body: { key, broadcast: { title, body } } });
+    if (error) {
+      if (error.context?.status === 401) forget();
+      out.textContent = error.context?.status === 401 ? '❌ ኮዱ ተሳስቷል' : '❌ አልተላከም: ' + error.message;
+    } else {
+      const sent = /sent=(\d+)/.exec(String(data))?.[1] || '0';
+      out.textContent = '✅ ለ ' + sent + ' ስልክ ተልኳል';
+      $('pushTitle').value = ''; $('pushBody').value = '';
+      try { localStorage.setItem('b13_push_key', key); } catch (e) {} // remember on this phone
+    }
+  } catch (e) { out.textContent = '❌ አልተላከም: ' + e.message; }
+  btn.disabled = false;
+}
+// menu = category list only; one = the chosen category only
+function showOwnerMenu() {
+  $('pg-owner').removeAttribute('data-view');
+  document.querySelectorAll('#oNav .otab').forEach(b => b.classList.remove('on'));
+}
 function pickOwnerTab(t) {
+  $('pg-owner').setAttribute('data-view', 'one');
+  try { if (t === 'notice' && !$('pushKey').value) $('pushKey').value = localStorage.getItem('b13_push_key') || ''; } catch (e) {}
   oTab(t);
-  // the list is tall, so jump to the chosen section
-  setTimeout(() => $('ot-' + t)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  setTimeout(() => $('oBack').scrollIntoView({ block: 'start' }), 60);
 }
 function oTab(t) {
   oTabNow = t;
