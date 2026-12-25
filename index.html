@@ -2048,7 +2048,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
       </div>
       <div id="wWd" class="card p-4 space-y-3 hidden">
         <h3 class="font-extrabold" data-i="w_wd">⬆️ ማውጣት (ዊዝድሮው)</h3>
-        <select id="wMethod" class="inp"><option>Telebirr</option><option>CBE Birr</option></select>
+        <select id="wMethod" class="inp" onchange="syncWAcc(true)"><option>Telebirr</option><option>CBE Birr</option></select>
         <input id="wAcc" class="inp" placeholder="ስልክ ቁጥር" data-ip="ph_phone">
         <input id="wAmt" type="number" min="100" class="inp" placeholder="መጠን (ቢያንስ 100 ብር)" data-ip="ph_amt100">
         <button class="btn b-gold" id="btnWithdraw" data-i="w_wd_btn">ዊዝድሮው ጠይቅ</button>
@@ -2368,7 +2368,8 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
           <option value="always" data-i="n_always">ሁልጊዜ (ሳላስመዘግብም)</option>
           <option value="off" data-i="n_off">Off (ኖቲፊኬሽን አልፈልግም)</option>
         </select></div>
-      <div class="flex items-center justify-between gap-2"><span data-i="n_new">አዲስ ጨዋታ ሲፈጠር አሳውቀኝ</span><button id="tgNotify" class="tg on" onclick="setPref('notify',!prefs.notify)"></button></div></div>
+      <div class="flex items-center justify-between gap-2"><span data-i="n_new">አዲስ ጨዋታ ሲፈጠር አሳውቀኝ</span><button id="tgNotify" class="tg on" onclick="setPref('notify',!prefs.notify)"></button></div>
+      <button type="button" class="btn b-p sm !w-full" onclick="testNotify()">🔔 ኖቲፊኬሽን አብራ / ሞክር</button></div>
     <div class="card p-4 space-y-3"><div class="font-bold" data-i="s_title">⚙️ ሴቲንግ</div>
       <div class="flex items-center justify-between gap-2"><span data-i="s_theme">🌙 ገጽታ</span>
         <select id="sTheme" class="inp !w-auto !py-2 !text-xs" onchange="setPref('theme',this.value)"><option value="dark" data-i="s_dark">ጨለማ</option><option value="light" data-i="s_light">ብርሃን</option></select></div>
@@ -3056,7 +3057,8 @@ function applyLang() {
 function setPref(k, v) {
   prefs[k] = v;
   try { localStorage.setItem('b13_prefs', JSON.stringify(prefs)); } catch (e) {}
-  if (k === 'gs' && v !== 'off') askNotifyPerm();
+  if ((k === 'gs' && v !== 'off') || (k === 'notify' && v)) enableNotify();
+  else if (k === 'gs' || k === 'notify') toast('ኖቲፊኬሽን ጠፍቷል', 'i');
   if (k === 'autoMark' && v) setTimeout(async () => { await autoMarkNow(); render(); }, 50);
   applyPrefs();
   if (page === 'bingo') renderCards();
@@ -3114,23 +3116,73 @@ function applyPrefs() {
 function askNotifyPerm() { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} }
 // Push: lets the server notify this phone even when the app is closed
 const VAPID_PUBLIC = 'BCsrBtg_8jt7L4vyXlSw6paY_kHrdVuVhtowSvqzG_dPkja7XdHgedspAVbmA5VUmjJjFYKo7KDFzh2Apts7vBg';
-async function subscribePush() {
-  try {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
-    if (await Notification.requestPermission() !== 'granted') return;
-    const reg = await navigator.serviceWorker.ready;
-    const key = Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-    const sub = await reg.pushManager.getSubscription()
-      || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-    const { error } = await sb.from('push_subs').insert({ endpoint: sub.endpoint, sub: sub.toJSON() });
-    if (error && error.code !== '23505') console.warn('push_subs', error.message);
-  } catch (e) { console.warn('push', e); }
+function swReady() {
+  return Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw.js አልተገኘም')), 8000))]);
 }
-document.addEventListener('click', subscribePush, { once: true });
+let _pushBusy = null;
+// returns 'ok' or the reason the phone could not be registered
+function subscribePush() {
+  if (!_pushBusy) _pushBusy = doSubscribePush().finally(() => { _pushBusy = null; });
+  return _pushBusy;
+}
+async function doSubscribePush() {
+  try {
+    if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window))
+      return 'ይህ ብራውዘር ኖቲፊኬሽን አይደግፍም (በChrome በ https ሊንክ ይክፈቱ)';
+    if (await Notification.requestPermission() !== 'granted')
+      return 'ኖቲፊኬሽን አልተፈቀደም — በብራውዘር ሴቲንግ Notifications ን Allow ያድርጉ';
+    const reg = await swReady();
+    const key = Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    let sub = await reg.pushManager.getSubscription();
+    // an old subscription made with another key never receives anything: renew it
+    const old = sub && sub.options && sub.options.applicationServerKey;
+    if (old && new Uint8Array(old).join() !== key.join()) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const { error } = await sb.from('push_subs').insert({ endpoint: sub.endpoint, sub: sub.toJSON() });
+    if (error && error.code !== '23505') return 'ስልኩ አልተመዘገበም: ' + error.message;
+    return 'ok';
+  } catch (e) { console.warn('push', e); return 'ኖቲፊኬሽን አልበራም: ' + e.message; }
+}
+async function enableNotify() {
+  const r = await subscribePush();
+  toast(r === 'ok' ? '✓ ኖቲፊኬሽን በርቷል' : r, r === 'ok' ? 'i' : 'e');
+  return r;
+}
+async function testNotify() {
+  if (await enableNotify() === 'ok') showSystemNote('ሙከራ — ኖቲፊኬሽን ይሰራል ✓');
+}
+async function showSystemNote(msg) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    // Android Chrome only allows notifications through the service worker
+    if ('serviceWorker' in navigator) (await swReady()).showNotification('B13 Bingo', { body: tr(msg) });
+    else new Notification('B13 Bingo', { body: tr(msg) });
+  } catch (e) { console.warn('notify', e); }
+}
+// ask on taps until this phone is registered (at most 3 tries per visit)
+let _pushTries = 0;
+async function autoSubscribe() {
+  if (_pushTries >= 3) return document.removeEventListener('click', autoSubscribe);
+  _pushTries++;
+  if (await subscribePush() === 'ok') document.removeEventListener('click', autoSubscribe);
+}
+document.addEventListener('click', autoSubscribe);
 function notifyUser(msg) {
   toast(msg, 'i'); beep();
-  try { if ('Notification' in window && Notification.permission === 'granted') new Notification('B13 Bingo', { body: tr(msg) }); } catch (e) {}
+  showSystemNote(msg);
 }
+
+// keep the screen on while the app is open
+let _wake = null, _wakeBusy = false;
+async function keepAwake() {
+  if (_wakeBusy || (_wake && !_wake.released) || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  _wakeBusy = true;
+  try { _wake = await navigator.wakeLock.request('screen'); } catch (e) { console.warn('wakeLock', e); }
+  _wakeBusy = false;
+}
+document.addEventListener('visibilitychange', keepAwake);
+document.addEventListener('click', keepAwake);
+keepAwake();
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3539,7 +3591,7 @@ async function loginAfterOtp(phone, password) {
       ({ data, error } = await sb.rpc('login', { p_phone: phone, p_hash: hash }));
     }
     if (data?.ok && data.token) {
-      toast('✓ ተረጋግጧል');
+      toast('✓ እንኳን ደህና መጡ');
       loginWith(data);
       return;
     }
@@ -3692,9 +3744,8 @@ async function signup() {
   if (error) return err('sErr', isSchemaErr(error) ? 'security_setup.sql ገና አልተሰራም' : 'ስህተት ተፈጥሯል');
   if (!r.ok) return err('sErr', r.error === 'EXISTS' ? 'ስልኩ ቀድሞ ተመዝግቧል' : r.error === 'APP_OFF' ? 'አፑ ለጊዜው ዝግ ነው' : 'ስህተት ተፈጥሯል');
   $('lPhone').value = phone.startsWith('0') ? phone.slice(1) : phone;
-  // OTP verification — keep password so we can auto-login after verify
-  const pw = $('sPass') ? $('sPass').value : (a || '');
-  await startOtp(phone, 'signup', { salt, hash, password: pw });
+  // no OTP: log the new user in straight away
+  await loginAfterOtp(phone, a);
 }
 
 async function setupOwner() {
@@ -5017,7 +5068,17 @@ function askPassword(title) {
   });
 }
 
+// Telebirr withdrawals always go to the registered phone
+function syncWAcc(changed) {
+  const f = document.getElementById('wAcc'), m = document.getElementById('wMethod');
+  if (!f || !m) return;
+  const lock = m.value === 'Telebirr';
+  f.readOnly = lock; f.style.opacity = lock ? .7 : 1;
+  if (lock) f.value = cur?.phone || '';
+  else if (changed) f.value = '';
+}
 async function withdraw() {
+  syncWAcc();
   const amt = parseFloat($('wAmt').value), acc = $('wAcc').value.trim();
   if (!(amt >= 100)) return toast('ቢያንስ 100 ብር', 'e');
   if (amt > cur.balance) return toast('በቂ ቀሪ ሂሳብ የለዎትም', 'e');
@@ -5030,7 +5091,7 @@ async function withdraw() {
     return toast(m.includes('INSUFFICIENT') ? 'በቂ ቀሪ ሂሳብ የለዎትም' : m.includes('MIN_AMOUNT') ? 'ቢያንስ 100 ብር' : isSchemaErr(error) ? 'money_fix.sql ገና አልተሰራም' : /NOT_LOGGED_IN/.test(m) ? 'እባክዎ እንደገና ይግቡ' : /BLOCKED/.test(m) ? 'መለያዎ ታግዷል' : 'ስህተት: ' + m.slice(0, 70), 'e');
   }
   cur.balance = Number(data.balance);
-  $('wAmt').value = $('wAcc').value = '';
+  $('wAmt').value = $('wAcc').value = ''; syncWAcc();
   toast('ጥያቄ ተልኳል', 'i');
   render(); renderMyTx();
 }
@@ -5519,7 +5580,7 @@ function chips(list, cls, pre = '') {
   return list.length ? list.map(c => `<button onclick="viewCard(${c.id})" class="chip ${cls}">${pre}${c.id}</button>`).join('') : '<span class="text-slate-500">—</span>';
 }
 
-function render() {
+function render() { syncWAcc();
   try { renderAppClosedBanner(); } catch(e) {}
 
   if (!cur) return;
@@ -6837,6 +6898,17 @@ window.addEventListener('load', async () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
   setInterval(hook, 1500);
 })();
+</script>
+<script>
+  // reload once when a new version of the app takes over (not on the first visit)
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  }
 </script>
 </body>
 </html>
