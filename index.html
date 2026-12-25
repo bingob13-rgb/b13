@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
+<meta name="google-site-verification" content="yXbFIAmxN5t0QQDtMw0Mp1GqcGnnMAWaCQmAJw3cjPw" />
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -4296,7 +4297,8 @@ const GT = { line:'መስመር (1 Line)', two:'2 መስመር', four_free:'4 �
   rl:'የተገለበጠ L (Reverse L)', tinv:'የተገለበጠ T (Inverted T)', cap:'የተገለበጠ U (Cap)', cornersin:'4 ውስጠኛ ጥግ',
   triangle:'ሦስት ማዕዘን (Triangle)', arrowdown:'ወደ ታች ቀስት (Arrow down)', arrowleft:'ወደ ግራ ቀስት (Arrow left)',
   stamptr:'ማህተም ላይ-ቀኝ', stampbl:'ማህተም ታች-ግራ', stampbr:'ማህተም ታች-ቀኝ', cornersx8:'8 ጥግ', dots9:'9 ነጥቦች (Dots)',
-  eight:'ቁጥር 8', one:'ቁጥር 1' };
+  eight:'ቁጥር 8', one:'ቁጥር 1',
+  diag_t:'1 ዲያጎናል + ትልቅ T', dots2_y:'2 ጥግ + Y (በማንኛውም አቅጣጫ)', lines5:'5 መስመር', rect3:'3 ሬክታንግል', squares4:'4 ካሬ' };
 const TYPE_ORDER = Object.keys(GT);
 const GT_DESC = {
   line:'አንድ ሙሉ መስመር (አግድም፣ ቁልቁል ወይም ዲያጎናል) ሲሞላ ቢንጎ ነው። መሃል ያለው FREE ቦታ እንደ ተሞላ ይቆጠራል።',
@@ -4336,6 +4338,37 @@ const GP = {
   stamptr:[3,4,8,9], stampbl:[15,16,20,21], stampbr:[18,19,23,24], cornersx8:[0,4,20,24,6,8,16,18],
   dots9:[0,2,4,10,12,14,20,22,24], eight:U(R_(0),R_(2),R_(4),C_(0),C_(4)), one:[2,7,12,17,22,6,20,21,23,24]
 };
+// Combination games: a list of winning cell sets; completing any one of them wins
+const COMBO = (() => {
+  const rot = i => (i % 5) * 5 + 4 - Math.floor(i / 5); // turn 90 degrees
+  const Y = [0,4,6,8,12,17,22], ys = [Y];
+  for (let n = 0; n < 3; n++) ys.push(ys[n].map(rot));
+  const block = (h, w) => {
+    const out = [];
+    for (let r = 0; r <= 5 - h; r++) for (let c = 0; c <= 5 - w; c++) {
+      const b = [];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) b.push((r + y) * 5 + c + x);
+      out.push(b);
+    }
+    return out;
+  };
+  const pick = (list, k) => { // every way to take k blocks that do not overlap
+    const out = new Map();
+    const go = (start, used, left) => {
+      if (!left) { out.set([...used].sort((a, b) => a - b).join(), [...used]); return; }
+      for (let j = start; j < list.length; j++)
+        if (!list[j].some(x => used.has(x))) go(j + 1, new Set([...used, ...list[j]]), left - 1);
+    };
+    go(0, new Set(), k);
+    return [...out.values()];
+  };
+  return {
+    diag_t: [D1, D2].map(d => [...new Set(U(d, R_(0), C_(2)))]),
+    dots2_y: ys.map(y => y.concat([0,4,20,24].filter(c => !y.includes(c)))),
+    rect3: pick(block(2, 3).concat(block(3, 2)), 3),
+    squares4: pick(block(2, 2), 4)
+  };
+})();
 const PATS = {
   line:{ ok:[R_(0), C_(2), D1], bad:[[5,6,7,8],[0,6,12,18],[2,7,12,17]] },
   two:{ ok:[U(R_(0),R_(4)), U(C_(0),D1), U(R_(2),C_(2))],
@@ -4360,13 +4393,26 @@ Object.keys(GP).forEach(k => {
     : 'በታች በሚታየው "' + GT[k] + '" ቅርጽ ያሉ ሁሉም ቦታዎች ሲሞሉ ቢንጎ ነው። FREE ቦታ እንደ ተሞላ ይቆጠራል።';
 });
 
+GT_DESC.diag_t = 'አንድ ዲያጎናል መስመር (ማናቸውም) እና ትልቅ T (ላይኛው ረድፍ + መሃል አምድ) ሲሞሉ ቢንጎ ነው።';
+GT_DESC.dots2_y = 'የ Y ቅርጽ (በማንኛውም አቅጣጫ) እና Y የማይነካቸው 2 ጥጎች ሲሞሉ ቢንጎ ነው።';
+GT_DESC.lines5 = '5 ሙሉ መስመሮች (አግድም፣ ቁልቁል ወይም ዲያጎናል) ሲሞሉ ቢንጎ ነው። FREE ቦታ እንደ ተሞላ ይቆጠራል።';
+GT_DESC.rect3 = 'የማይደራረቡ 3 ሬክታንግሎች (እያንዳንዱ 2×3 ወይም 3×2) ሲሞሉ ቢንጎ ነው።';
+GT_DESC.squares4 = 'የማይደራረቡ 4 ካሬዎች (እያንዳንዱ 2×2) ሲሞሉ ቢንጎ ነው።';
+PATS.diag_t = { ok: COMBO.diag_t, bad: [U(R_(0), C_(2)), D1] };
+PATS.dots2_y = { ok: COMBO.dots2_y.slice(0, 2), bad: [[0,4,6,8,12,17,22], [0,4,6,8,12,17,22,20]] };
+PATS.lines5 = { ok: [U(R_(0), R_(1), R_(2), R_(3), R_(4))], bad: [U(R_(0), R_(4), C_(0), C_(4))] };
+PATS.rect3 = { ok: [COMBO.rect3[0]], bad: [U([0,1,2,5,6,7], [15,16,17,20,21,22])] };
+PATS.squares4 = { ok: [COMBO.squares4[0]], bad: [[0,1,5,6,3,4,8,9,15,16,20,21]] };
+
 function indicesWin(idxs, type) {
   const s = new Set(idxs);
   const isMarked = i => i === 12 || s.has(i);
+  if (COMBO[type]) return COMBO[type].some(m => m.every(isMarked));
   if (GP[type]) return GP[type].every(isMarked);
   if (type === 'full') return ALL25.every(isMarked);
   const done = LINES.map((l, i) => l.every(isMarked) ? i : -1).filter(i => i >= 0);
   if (type === 'two') return done.length >= 2;
+  if (type === 'lines5') return done.length >= 5;
   if (type === 'four_free') return done.filter(i => FREE_OK.includes(i)).length >= 4;
   return done.length >= 1;
 }
@@ -4400,10 +4446,12 @@ function indicesWin(idxs, type) {
 function checkBingo(card, type) {
   const grid = card.grid, marked = new Set(card.marked || []);
   const isMarked = i => grid[i] === 'F' || marked.has(grid[i]);
+  if (COMBO[type]) return COMBO[type].some(m => m.every(isMarked));
   if (GP[type]) return GP[type].every(isMarked);
   if (type === 'full') return ALL25.every(isMarked);
   const done = LINES.map((l, i) => l.every(isMarked) ? i : -1).filter(i => i >= 0);
   if (type === 'two') return done.length >= 2;
+  if (type === 'lines5') return done.length >= 5;
   if (type === 'four_free') return done.filter(i => FREE_OK.includes(i)).length >= 4;
   return done.length >= 1;
 }
@@ -4413,10 +4461,11 @@ function remaining(card) {
   const drawn = new Set(game?.drawn || []), g = card.grid || [];
   const isD = i => g[i] === 'F' || drawn.has(g[i]);
   const type = game?.type || 'line';
+  if (COMBO[type]) return Math.min(...COMBO[type].map(m => m.filter(i => !isD(i)).length));
   if (GP[type]) return GP[type].filter(i => !isD(i)).length;
   if (type === 'full') return ALL25.filter(i => !isD(i)).length;
   const miss = LINES.map(l => l.filter(i => !isD(i)));
-  const k = type === 'two' ? 2 : type === 'four_free' ? 4 : 1;
+  const k = type === 'two' ? 2 : type === 'lines5' ? 5 : type === 'four_free' ? 4 : 1;
   const pool = type === 'four_free' ? FREE_OK : LINES.map((_, i) => i);
   let best = 99;
   const rec = (st, left, set) => {
