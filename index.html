@@ -3173,7 +3173,17 @@ async function enableNotify() {
   return r;
 }
 async function testNotify() {
-  if (await enableNotify() === 'ok') showSystemNote('ሙከራ — ኖቲፊኬሽን ይሰራል ✓');
+  const r = await enableNotify();
+  let info = r;
+  if (r === 'ok') {
+    showSystemNote('ሙከራ — ኖቲፊኬሽን ይሰራል ✓');
+    try {
+      const x = await (await swReady()).pushManager.getSubscription();
+      const { data, error } = await sb.rpc('b13_push_who', { p_endpoint: x.endpoint });
+      info = error ? 'ስህተት: ' + error.message : data;
+    } catch (e) { info = 'ስህተት: ' + e.message; }
+  }
+  alert('v5 · ' + (cur?.role || 'ያልገባ') + '\n' + info);
 }
 async function showSystemNote(msg) {
   try {
