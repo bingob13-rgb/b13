@@ -1764,15 +1764,24 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 </script>
 <style>
 /* owner categories: vertical list */
-#pg-owner:not([data-view="one"]) [id^="ot-"], #pg-owner:not([data-view="one"]) #oBack, #pg-owner[data-view="one"] #oNav { display:none !important; }
-#oNav { display:flex; flex-direction:column; gap:4px; padding:8px; }
-#pg-owner #oNav .otab { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:7px 12px; border:0; border-radius:14px; background:transparent; color:inherit; font-size:14px; font-weight:700; text-align:left; box-shadow:none; transform:none; }
-#oNav .otab i { font-style:normal; font-size:18px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(127,150,190,.16); flex:none; }
-#oNav .otab span { flex:1; min-width:0; }
-#oNav .otab em { font-style:normal; font-size:22px; opacity:.45; }
-#pg-owner #oNav .otab.on { background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; }
-#oNav .otab.on i { background:rgba(255,255,255,.2); }
-#oNav .otab.on em { opacity:1; }
+#pg-owner:not([data-view="one"]) [id^="ot-"], #pg-owner:not([data-view="one"]) #oBack, #pg-owner[data-view="one"] :is(#oNav,.aNav) { display:none !important; }
+:is(#oNav,.aNav) { display:flex; flex-direction:column; gap:4px; padding:8px; }
+:is(#pg-owner,#admGame,#admFin) :is(#oNav,.aNav) .otab { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:7px 12px; border:0; border-radius:14px; background:transparent; color:inherit; font-size:14px; font-weight:700; text-align:left; box-shadow:none; transform:none; }
+:is(#oNav,.aNav) .otab i { font-style:normal; font-size:18px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(127,150,190,.16); flex:none; }
+:is(#oNav,.aNav) .otab span { flex:1; min-width:0; }
+:is(#oNav,.aNav) .otab em { font-style:normal; font-size:22px; opacity:.45; }
+:is(#pg-owner,#admGame,#admFin) :is(#oNav,.aNav) .otab.on { background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; }
+:is(#oNav,.aNav) .otab.on i { background:rgba(255,255,255,.2); }
+:is(#oNav,.aNav) .otab.on em { opacity:1; }
+</style>
+<style>
+/* admin pages: category menu like the owner page */
+.aNav { display:flex; flex-direction:column; gap:4px; padding:8px; }
+#admGame[data-view] > .aNav, #admFin[data-view] > .aNav, #admGame:not([data-view]) > .aBack, #admFin:not([data-view]) > .aBack,
+#admGame > [data-sec]:not(.sec-on), #admFin > [data-sec]:not(.sec-on) { display:none !important; }
+/* selected wallet button: keep icon and text readable */
+html body #pg-wallet .wallet-hero-line .wtab.on, html body #pg-wallet .wallet-hero-line .wtab.on :is(i,span) { color:#0752b6 !important; -webkit-text-fill-color:#0752b6 !important; opacity:1 !important; text-shadow:none !important; }
+html.has-ac body #pg-wallet .wallet-hero-line .wtab.on, html.has-ac body #pg-wallet .wallet-hero-line .wtab.on :is(i,span) { color:var(--ac-d) !important; -webkit-text-fill-color:var(--ac-d) !important; }
 </style>
 </head>
 <script>
@@ -2048,8 +2057,9 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
       </div>
       <div id="wWd" class="card p-4 space-y-3 hidden">
         <h3 class="font-extrabold" data-i="w_wd">⬆️ ማውጣት (ዊዝድሮው)</h3>
-        <select id="wMethod" class="inp" onchange="syncWAcc(true)"><option>Telebirr</option><option>CBE Birr</option></select>
-        <input id="wAcc" class="inp" placeholder="ስልክ ቁጥር" data-ip="ph_phone">
+        <select id="wMethod" class="inp" onchange="syncWAcc(true)"><option>Telebirr</option><option>CBE Birr</option><optgroup label="ባንክ"><option data-bank value="CBE">ኢትዮጵያ ንግድ ባንክ (CBE)</option><option data-bank>Awash Bank</option><option data-bank>Bank of Abyssinia</option><option data-bank>Dashen Bank</option><option data-bank>Hibret Bank</option><option data-bank>Wegagen Bank</option><option data-bank>Nib Bank</option><option data-bank>Cooperative Bank of Oromia</option></optgroup></select>
+        <input id="wAcc" class="inp" placeholder="ስልክ ቁጥር">
+        <input id="wName" class="inp hidden" placeholder="የሂሳቡ ባለቤት ሙሉ ስም">
         <input id="wAmt" type="number" min="100" class="inp" placeholder="መጠን (ቢያንስ 100 ብር)" data-ip="ph_amt100">
         <button class="btn b-gold" id="btnWithdraw" data-i="w_wd_btn">ዊዝድሮው ጠይቅ</button>
       </div>
@@ -2093,8 +2103,15 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 
         <div id="aLive"></div>
         <div id="aNext" class="adm-card text-[12px] font-bold text-center hidden"></div>
+        <button type="button" class="btn b-p w-full aBack" onclick="admMenu('admGame')">← ወደ ምድቦች ተመለስ</button>
+        <div class="card aNav">
+          <button type="button" class="otab" onclick="admPick('admGame','list')"><i>📋</i><span>የጨዋታዎች ዝርዝር</span><em>›</em></button>
+          <button type="button" class="otab" onclick="admPick('admGame','cfg')"><i>⚙️</i><span>ጠቅላላ ቅንብር</span><em>›</em></button>
+          <button type="button" class="otab" onclick="admPick('admGame','manual')"><i>🕹</i><span>በእጅ መቆጣጠሪያ</span><em>›</em></button>
+          <button type="button" class="otab" onclick="admPick('admGame','tips')"><i>💡</i><span>ምክሮች እና ሂንት</span><em>›</em></button>
+        </div>
 
-        <div class="adm-card">
+        <div class="adm-card" data-sec="list">
           <h3>📋 የጨዋታዎች ዝርዝር <span id="qCount" class="chip" style="background:#1d5bdc"></span></h3>
           <p class="hint">ጨዋታዎችን በቅደም ተከተል ያዝዙ። አንዱ ሲያልቅ ቀጣዩ በራሱ ይጀምራል — እስኪያቆሙ ድረስ ይቀጥላል።</p>
           <div id="qList" class="space-y-2.5"></div>
@@ -2109,7 +2126,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
           <p class="hint" style="margin-top:10px;margin-bottom:0">ምሳሌ፦ 1 ነፃ + 5 የክፍያ — ነፃውን ከላይ፣ ከዚያ 5 ጊዜ «የክፍያ» ይጨምሩ። ቅደም ተከተሉን ▲▼ ይቀይሩ።</p>
         </div>
 
-        <div class="adm-card">
+        <div class="adm-card" data-sec="cfg">
           <h3>⚙️ ጠቅላላ ቅንብር</h3>
           <label class="text-[12px] font-bold block mb-2">🎴 ከፍተኛ ካርቴላ (በአንድ ሰው)</label>
           <div class="flex items-center gap-2">
@@ -2120,7 +2137,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
           <p class="hint" style="margin-top:8px;margin-bottom:0">አንድ ተጫዋች በአንድ ጨዋታ መግዛት የሚችለው ከፍተኛ ብዛት።</p>
         </div>
 
-        <details class="adm-card">
+        <details class="adm-card" data-sec="manual">
           <summary class="flex items-center justify-between font-bold" style="cursor:pointer"><span>🕹 በእጅ መቆጣጠሪያ</span><span class="text-slate-400 text-xs">ክፈት ▾</span></summary>
           <div class="mt-3 space-y-3">
             <p class="hint" style="margin:0">ራስ-ሰር ሲበራ እነዚህን መጠቀም አያስፈልግም — ለድንገተኛ ሁኔታ ብቻ።</p>
@@ -2140,7 +2157,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
           </div>
         </details>
 
-        <details class="adm-card" open>
+        <details class="adm-card" data-sec="tips" open>
           <summary class="flex items-center justify-between font-bold" style="cursor:pointer"><span>💡 ምክሮች እና ሂንት</span><span class="text-slate-400 text-xs">ክፈት ▾</span></summary>
           <div class="mt-3">
             <div class="tip-row"><div class="tip-ico">💾</div><div><b>ቅንብር ማስቀመጥ</b><span>ከቀየሩ በኋላ «✓ ቅንብሩን አስቀምጥ» መጫን አይርሱ — ያለዚያ ለውጡ አይተገበርም።</span></div></div>
@@ -2153,7 +2170,7 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
           </div>
         </details>
 
-        <div class="sticky bottom-3 z-20"><button class="btn b-p" id="btnApplyCfg" style="box-shadow:0 10px 30px rgba(29,91,220,.45)">✓ ቅንብሩን አስቀምጥ</button></div>
+        <div class="sticky bottom-3 z-20" data-sec="list cfg"><button class="btn b-p" id="btnApplyCfg" style="box-shadow:0 10px 30px rgba(29,91,220,.45)">✓ ቅንብሩን አስቀምጥ</button></div>
       </div>
       <div id="admFin" class="space-y-3">
         <div class="rounded-3xl p-4 text-white" style="background:linear-gradient(135deg,#059669,#0d9488 55%,#2563eb);box-shadow:0 14px 34px rgba(5,150,105,.35)">
@@ -2164,12 +2181,17 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
             <div class="rounded-2xl bg-white/15 p-2"><div class="text-[10px] opacity-90">ወጪ</div><b id="fOut" class="text-xl">0</b></div>
           </div>
         </div>
-        <div class="adm-card">
+                <button type="button" class="btn b-p w-full aBack" onclick="admMenu('admFin')">← ወደ ምድቦች ተመለስ</button>
+        <div class="card aNav">
+          <button type="button" class="otab" onclick="admPick('admFin','req')"><i>📥</i><span>ዲፖዚት እና ዊዝድሮው ጥያቄዎች</span><em>›</em></button>
+          <button type="button" class="otab" onclick="admPick('admFin','stat')"><i>📊</i><span>የእኔ አድሚን ስታት</span><em>›</em></button>
+        </div>
+        <div class="adm-card" data-sec="stat">
           <h3>📊 የእኔ አድሚን ስታት <button type="button" class="chip" style="background:#059669;font-size:11px" onclick="renderMyAdminStats(true)">↻</button></h3>
           <p class="hint">እርስዎ ያጸደቁት / የሰረዙት ግብይቶች ማጠቃለያ</p>
           <div id="myAdmStats" class="space-y-2"></div>
         </div>
-        <div class="glass p-3 space-y-3">
+        <div class="glass p-3 space-y-3" data-sec="req">
           <div class="flex gap-2">
             <button class="otab on flex-1" data-f="all" onclick="setFTab('all')">ሁሉም</button>
             <button class="otab flex-1" data-f="DEPOSIT" onclick="setFTab('DEPOSIT')">⬇ ዲፖዚት</button>
@@ -2518,12 +2540,13 @@ window.B13_SITE_URL = 'https://bingob13-rgb.github.io/b13/';
 // ===================== SUPABASE =====================
 const SUPA_URL = 'https://qtblapsrlbngbcpccwvj.supabase.co';
 const SUPA_KEY = 'sb_publishable_KCnZZgxrW4yCFo5CG-vDRg_fRxeOQyD';
-let B13_TOK = sessionStorage.getItem('b13_tok') || '';
+let B13_TOK = localStorage.getItem('b13_tok') || sessionStorage.getItem('b13_tok') || '';
+if (B13_TOK) localStorage.setItem('b13_tok', B13_TOK);
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY, { global: { fetch: (u, o = {}) => {
   const h = new Headers(o.headers || {}); if (B13_TOK) h.set('x-b13-token', B13_TOK);
   return fetch(u, { ...o, headers: h });
 } } });
-function setSession(t) { B13_TOK = t || ''; if (t) sessionStorage.setItem('b13_tok', t); else sessionStorage.removeItem('b13_tok'); sessionStorage.removeItem('b13_uid'); }
+function setSession(t) { B13_TOK = t || ''; if (t) localStorage.setItem('b13_tok', t); else { localStorage.removeItem('b13_tok'); sessionStorage.removeItem('b13_tok'); } sessionStorage.removeItem('b13_uid'); }
 function loginWith(r) { clearInterval(otpTick); setSession(r.token); cur = r.user; enter(); }
 const TG_LINK = 'https://t.me/'; // <- የቴሌግራም ሊንክዎን እዚህ ያስገቡ
 
@@ -3138,7 +3161,8 @@ async function doSubscribePush() {
     const old = sub && sub.options && sub.options.applicationServerKey;
     if (old && new Uint8Array(old).join() !== key.join()) { await sub.unsubscribe(); sub = null; }
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-    const { error } = await sb.from('push_subs').insert({ endpoint: sub.endpoint, sub: sub.toJSON() });
+    let { error } = await sb.rpc('b13_save_push', { p_endpoint: sub.endpoint, p_sub: sub.toJSON() });
+    if (error && /PGRST202|42883/.test(error.code || '')) ({ error } = await sb.from('push_subs').insert({ endpoint: sub.endpoint, sub: sub.toJSON() }));
     if (error && error.code !== '23505') return 'ስልኩ አልተመዘገበም: ' + error.message;
     return 'ok';
   } catch (e) { console.warn('push', e); return 'ኖቲፊኬሽን አልበራም: ' + e.message; }
@@ -3208,6 +3232,18 @@ function copySql() {
   const done = () => toast('SQL ተቀድቷል — በ Supabase SQL Editor ውስጥ paste ያድርጉ');
   const fb = () => { const t = document.createElement('textarea'); t.value = SETUP_SQL; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('ኮፒ አልተሳካም', 'e'); } t.remove(); };
   if (navigator.clipboard) navigator.clipboard.writeText(SETUP_SQL).then(done).catch(fb); else fb();
+}
+function admPick(box, sec) {
+  const el = $(box);
+  el.setAttribute('data-view', sec);
+  el.querySelectorAll(':scope > [data-sec]').forEach(x => x.classList.toggle('sec-on', x.dataset.sec.split(' ').includes(sec)));
+  el.querySelectorAll(':scope > details.sec-on').forEach(x => x.open = true);
+  setTimeout(() => el.querySelector(':scope > .aBack').scrollIntoView({ block: 'start' }), 60);
+}
+function admMenu(box) {
+  const el = $(box);
+  el.removeAttribute('data-view');
+  el.querySelectorAll(':scope > [data-sec]').forEach(x => x.classList.remove('sec-on'));
 }
 function setAdmTab(t) {
   admTab = t;
@@ -5073,6 +5109,12 @@ function syncWAcc(changed) {
   const f = document.getElementById('wAcc'), m = document.getElementById('wMethod');
   if (!f || !m) return;
   const lock = m.value === 'Telebirr';
+  const bank = !!m.selectedOptions[0]?.hasAttribute('data-bank');
+  const name = document.getElementById('wName');
+  name.classList.toggle('hidden', !bank);
+  if (changed) name.value = '';
+  f.placeholder = bank ? 'የባንክ ሂሳብ ቁጥር' : 'ስልክ ቁጥር';
+  f.inputMode = 'numeric';
   f.readOnly = lock; f.style.opacity = lock ? .7 : 1;
   if (lock) f.value = cur?.phone || '';
   else if (changed) f.value = '';
@@ -5082,16 +5124,21 @@ async function withdraw() {
   const amt = parseFloat($('wAmt').value), acc = $('wAcc').value.trim();
   if (!(amt >= 100)) return toast('ቢያንስ 100 ብር', 'e');
   if (amt > cur.balance) return toast('በቂ ቀሪ ሂሳብ የለዎትም', 'e');
-  if (!acc) return toast('ስልክ ያስገቡ', 'e');
+  const bank = !!$('wMethod').selectedOptions[0]?.hasAttribute('data-bank');
+  const holder = $('wName').value.trim();
+  if (!acc) return toast(bank ? 'የባንክ ሂሳብ ቁጥር ያስገቡ' : 'ስልክ ያስገቡ', 'e');
+  if (bank && !/^\d{7,20}$/.test(acc)) return toast('ትክክለኛ የባንክ ሂሳብ ቁጥር ያስገቡ', 'e');
+  if (bank && !holder) return toast('የሂሳቡን ባለቤት ስም ያስገቡ', 'e');
+  const ref = bank ? acc + ' - ' + holder : acc;
   if (!(await askPassword('ገንዘብ ለማውጣት የይለፍ ቃል'))) return;
-  let { data, error } = await sb.rpc('withdraw_req', { p_amount: amt, p_method: $('wMethod').value, p_ref: acc, p_user: cur?.id || null });
-  if (error && /p_user|PGRST202|42883/i.test((error.message || '') + ' ' + (error.code || ''))) ({ data, error } = await sb.rpc('withdraw_req', { p_amount: amt, p_method: $('wMethod').value, p_ref: acc }));
+  let { data, error } = await sb.rpc('withdraw_req', { p_amount: amt, p_method: $('wMethod').value, p_ref: ref, p_user: cur?.id || null });
+  if (error && /p_user|PGRST202|42883/i.test((error.message || '') + ' ' + (error.code || ''))) ({ data, error } = await sb.rpc('withdraw_req', { p_amount: amt, p_method: $('wMethod').value, p_ref: ref }));
   if (error) {
     const m = error.message || '';
     return toast(m.includes('INSUFFICIENT') ? 'በቂ ቀሪ ሂሳብ የለዎትም' : m.includes('MIN_AMOUNT') ? 'ቢያንስ 100 ብር' : isSchemaErr(error) ? 'money_fix.sql ገና አልተሰራም' : /NOT_LOGGED_IN/.test(m) ? 'እባክዎ እንደገና ይግቡ' : /BLOCKED/.test(m) ? 'መለያዎ ታግዷል' : 'ስህተት: ' + m.slice(0, 70), 'e');
   }
   cur.balance = Number(data.balance);
-  $('wAmt').value = $('wAcc').value = ''; syncWAcc();
+  $('wAmt').value = $('wAcc').value = $('wName').value = ''; syncWAcc();
   toast('ጥያቄ ተልኳል', 'i');
   render(); renderMyTx();
 }
@@ -5244,7 +5291,7 @@ async function sendBroadcast() {
 // menu = category list only; one = the chosen category only
 function showOwnerMenu() {
   $('pg-owner').removeAttribute('data-view');
-  document.querySelectorAll('#oNav .otab').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll(':is(#oNav,.aNav) .otab').forEach(b => b.classList.remove('on'));
 }
 function pickOwnerTab(t) {
   $('pg-owner').setAttribute('data-view', 'one');
@@ -6507,6 +6554,7 @@ async function enter() {
   $('auth').classList.add('hidden');
   $('app').classList.remove('hidden');
   buildFab(); applyPrefs();
+  if ('Notification' in window && Notification.permission === 'granted') subscribePush();
   if (window.IntersectionObserver && !window._io) {
     window._io = new IntersectionObserver(es => { boardVisible = es[0].isIntersecting; updFloat(); });
     window._io.observe($('boardBox'));
@@ -6572,6 +6620,8 @@ async function enter() {
 
 function logout() {
   clearInterval(tick);
+  // stop staff alerts on this phone after logout
+  if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(x => x && sb.rpc('b13_unlink_push', { p_endpoint: x.endpoint })).then(() => {}, () => {});
   sb.rpc('app_logout').then(() => {}, () => {});
   cur = null;
   setTimeout(() => setSession(''), 300);
@@ -6857,11 +6907,12 @@ window.addEventListener('load', async () => {
 
   if (B13_TOK) {
     try {
-      const { data } = await sb.rpc('app_me');
-      if (data && data.blocked !== true) { cur = data; enter(); } else setSession('');
+      const { data, error } = await sb.rpc('app_me');
+      if (error) toast('ኔትወርክ የለም — እንደገና ይክፈቱ', 'e'); // keep the login
+      else if (data && data.blocked !== true) { cur = data; enter(); }
+      else setSession('');
     } catch (e) {
-      console.warn('app_me', e);
-      setSession('');
+      console.warn('app_me', e); // keep the login
     }
   }
 
