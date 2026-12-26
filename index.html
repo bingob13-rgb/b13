@@ -6554,7 +6554,7 @@ async function enter() {
   $('auth').classList.add('hidden');
   $('app').classList.remove('hidden');
   buildFab(); applyPrefs();
-  if ('Notification' in window && Notification.permission === 'granted') subscribePush();
+  if ('Notification' in window && Notification.permission === 'granted') (_pushBusy || Promise.resolve()).then(subscribePush); // link this phone to the user
   if (window.IntersectionObserver && !window._io) {
     window._io = new IntersectionObserver(es => { boardVisible = es[0].isIntersecting; updFloat(); });
     window._io.observe($('boardBox'));
